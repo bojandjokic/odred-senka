@@ -4,6 +4,10 @@
 
 Cela igra je jedan fajl, `index.html`, bez build koraka. Three.js se učitava sa CDN-a (jsDelivr, verzija 0.160.0).
 
+## Uvod i jezici
+
+Igra počinje ekranom učitavanja (fitilj koji gori ka dinamitu), a zatim prikazuje naslovnu stranu u stilu novina iz 1941, sa polutonskom fotografijom i izborom misije. Igra je dostupna na srpskom i engleskom; jezik se bira na naslovnoj strani ili adresom (`#kalemegdan-en`, `#trening-sr`).
+
 ## Pokretanje
 
 Zbog ES modula igru je najbolje servirati preko lokalnog servera:
@@ -17,6 +21,7 @@ Misija se bira na početnom dosijeu ili preko adrese:
 
 - `index.html#trening`: trening „Šumski put”
 - `index.html#kalemegdan`: Operacija Kalemegdan
+- dodatak `-en` ili `-sr` bira jezik, na primer `index.html#trening-en`
 
 ## Misije
 
