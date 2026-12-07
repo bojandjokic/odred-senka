@@ -248,8 +248,8 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
     <p>In the Upper Town of Kalemegdan the occupiers have raised a radio station linking their command with units all over Serbia. The squad must blow it up and escape in the car waiting at Terazije.</p>
     <div class="crew">
       <div><b>Vuk</b> · commando<br>Knife, carrying bodies, a stone to distract guards.</div>
-      <div><b>Mina</b> · saboteur<br>Two charges with a remote detonator.</div>
-      <div><b>Soko</b> · sniper and radio operator<br>A long-range shot (loud, 4 bullets) and a fake radio order that sends a guard away.</div>
+      <div><b>Mina</b> · saboteur<br>Three charges with a remote detonator.</div>
+      <div><b>Soko</b> · sniper and radio operator<br>A long-range shot (loud, 6 bullets) and a fake radio order that sends a guard away.</div>
       <div><b>Lisac</b> · scout and driver<br>Binoculars reveal patrol routes; he is fast and quiet. Without him there is no escape.</div>
     </div>
     <p><b>Synchronized commands:</b> press T, give each character one order, then Enter. They move into position and strike in the same second.</p>
@@ -260,8 +260,8 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
     <p>Okupator je u Gornjem gradu na Kalemegdanu podigao radio-stanicu koja povezuje komandu sa jedinicama po celoj Srbiji. Odred mora da je digne u vazduh i izvuče se automobilom koji čeka na Terazijama.</p>
     <div class="crew">
       <div><b>Vuk</b> · komandos<br>Nož, nošenje tela, kamen za odvlačenje pažnje.</div>
-      <div><b>Mina</b> · diverzantkinja<br>Dva punjenja sa daljinskim upaljačem.</div>
-      <div><b>Soko</b> · snajperista i radista<br>Hitac na daljinu (glasan, 4 metka) i lažni radio-nalog koji udaljava stražara.</div>
+      <div><b>Mina</b> · diverzantkinja<br>Tri punjenja sa daljinskim upaljačem.</div>
+      <div><b>Soko</b> · snajperista i radista<br>Hitac na daljinu (glasan, 6 metaka) i lažni radio-nalog koji udaljava stražara.</div>
       <div><b>Lisac</b> · izviđač i vozač<br>Dvogledom otkriva putanje patrola, brz je i tih. Bez njega nema bekstva.</div>
     </div>
     <p><b>Sinhronizovane komande:</b> pritisni T, izdaj po jednu naredbu svakom liku, pa Enter. Likovi zauzmu položaje i udare u istoj sekundi.</p>
@@ -464,8 +464,7 @@ ENEMIES=[
   {k:'soldier',at:[18,4],route:[[18,4],[18,10]]},
   {k:'soldier',at:[11,7],face:Math.PI/2,scan:[1.57,0.9,2.3]},
   {k:'officer',at:[7,8],route:[[7,8],[16,8],[16,9],[8,9]]},
-  {k:'soldier',at:[32,4],route:[[32,4],[32,16]]},
-  {k:'soldier',at:[21,2],route:[[21,2],[30,2]]}];
+  {k:'soldier',at:[32,9],route:[[32,9],[32,16]]}];
 keyPts=[...START,[19,6],[19,7],[20,6],[20,7],[10,6],[10,5]];
 ENEMIES.forEach(e=>{(e.route||[e.at]).forEach(p=>keyPts.push(p));});
 [[3,2,19,2,.5],[3,13,19,17,.3],[5,4,18,11,.05],[20,3,21,13,.12]].forEach(([x0,z0,x1,z1,d])=>{
@@ -1021,10 +1020,10 @@ function updSearch(dt){
   if(!SL.alive)return;
   let tx,tz;
   if(SL.track&&alarmT>0&&!SL.track.dead){tx=SL.track.pos.x;tz=SL.track.pos.y;}
-  else{SL.track=null;SL.a+=SL.dir*0.3*dt;if(SL.a>1.7)SL.dir=-1;if(SL.a<-0.7)SL.dir=1;tx=WTP.x+Math.sin(SL.a)*7;tz=WTP.z+Math.cos(SL.a)*7;}
+  else{SL.track=null;SL.a+=SL.dir*0.22*dt;if(SL.a>1.7)SL.dir=-1;if(SL.a<-0.7)SL.dir=1;tx=WTP.x+Math.sin(SL.a)*7;tz=WTP.z+Math.cos(SL.a)*7;}
   SL.p.x=lerp(SL.p.x,tx,1-Math.exp(-dt*(SL.track?3:6)));SL.p.y=lerp(SL.p.y,tz,1-Math.exp(-dt*(SL.track?3:6)));
-  let hit=null;for(const u of units){if(u.dead)continue;if(u.pos.distanceTo(SL.p)<1.25&&!(tileOf(u.pos)===T.B&&u.crouching)){hit=u;break;}}
-  if(hit&&!SL.track){SL.expose+=dt;if(SL.expose>0.6){SL.track=hit;SL.expose=0;toast('Reflektor vas je otkrio!','bad');raiseAlarm(hit.pos.x,hit.pos.y);}}
+  let hit=null;for(const u of units){if(u.dead)continue;if(u.pos.distanceTo(SL.p)<1.05&&!(tileOf(u.pos)===T.B&&u.crouching)){hit=u;break;}}
+  if(hit&&!SL.track){SL.expose+=dt;if(SL.expose>1.1){SL.track=hit;SL.expose=0;toast('Reflektor vas je otkrio!','bad');raiseAlarm(hit.pos.x,hit.pos.y);}}
   else SL.expose=Math.max(0,SL.expose-dt);
 }
 function drawSearch(){
@@ -1097,7 +1096,7 @@ function updFx(dt){
 }
 
 /* ================= LIKOVI: LOGIKA ================= */
-const NEAR=3.6,FAR=8.5,HALF=0.62,RAYS=30;
+const NEAR=TR?3.6:3.2,FAR=TR?8.5:7.2,HALF=TR?0.62:0.55,RAYS=30,ALARM=TR?30:20;
 const units=[],enemies=[],hitboxes=[];
 let alarmT=0,towerAlive=true,over=false,paused=false,started=false,showCones=true,sel=0,mode=null,time=0;
 class Char{
@@ -1149,7 +1148,7 @@ class Char{
   place(){const y=tileOf(this.pos)===T.D?0.22:0;this.gy=lerp(this.gy??y,y,0.2);this.g.position.set(this.pos.x,this.gy,this.pos.y);this.g.rotation.set(0,this.face,this.lean||0);}
 }
 class Unit extends Char{
-  constructor(kind,name,role,color,x,z){super(kind);Object.assign(this,{name,role,color,hp:3,run:false,action:null,carry:null,repath:0,noiseT:0,stoneCD:0,charges:kind==='mina'?2:0,ammo:kind==='soko'?4:0,radios:kind==='soko'?2:0,scoutCD:0,aim:0,aimT:null,bino:0,radioT:0});
+  constructor(kind,name,role,color,x,z){super(kind);Object.assign(this,{name,role,color,hp:3,run:false,action:null,carry:null,repath:0,noiseT:0,stoneCD:0,charges:kind==='mina'?(TR?2:3):0,ammo:kind==='soko'?(TR?4:6):0,radios:kind==='soko'?(TR?2:3):0,scoutCD:0,aim:0,aimT:null,bino:0,radioT:0});
     this.pos.set(x+.5,z+.5);this.face=Math.PI;
     this.plan=null;this.sync=null;this.vis=new PlanVis(color);
     this.ring=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.04,6,32),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(1.6)}));this.ring.rotation.x=Math.PI/2;scene.add(this.ring);}
@@ -1229,7 +1228,7 @@ class Enemy extends Char{
     if(d<0)return 0;const bush=tileOf(u.pos)===T.B;
     if(bush&&u.crouching&&d>1.4)return 0;
     let r;if(d<=NEAR)r=2.4;else{if(u.crouching)return 0;r=0.9*(1-0.45*(d-NEAR)/(far-NEAR));if(bush)r*=0.5;}
-    if(this.kind==='officer')r*=1.35;if(ah)r*=3;if(u.carry)r*=1.3;return r;
+    if(this.kind==='officer')r*=1.35;if(ah)r*=3;if(u.carry)r*=1.3;return r*(TR?1:0.65);
   }
   update(dt){
     if(this.inCar){
@@ -1255,7 +1254,7 @@ class Enemy extends Char{
     if(seeing&&this.meter>=1&&this.state!=='alert')this.toAlert(best);
     const S=this.state;
     if(S==='alert'){this.moveSpeed=0;
-      if(seeing){alarmT=Math.max(alarmT,30);this.turnTo(Math.atan2(best.pos.x-this.pos.x,best.pos.y-this.pos.y),dt,8);this.shootCD-=dt;if(this.shootCD<=0){this.shoot(best);this.shootCD=1.1+Math.random()*0.5;}}
+      if(seeing){alarmT=Math.max(alarmT,ALARM);this.turnTo(Math.atan2(best.pos.x-this.pos.x,best.pos.y-this.pos.y),dt,8);this.shootCD-=dt;if(this.shootCD<=0){this.shoot(best);this.shootCD=1.1+Math.random()*0.5;}}
       else{this.lost+=dt;if(this.lost>0.8)this.search(this.lastSeen.x,this.lastSeen.y);}}
     else if(S==='search'){
       if(seeing&&this.meter>=0.5)this.toAlert(best);
@@ -1273,7 +1272,7 @@ class Enemy extends Char{
       this.turnTo(this.scan?this.scan[this.scanI]:this.homeFace,dt,1.4);}
     this.animate(dt);this.place();
   }
-  shoot(u){const d=this.pos.distanceTo(u.pos);let ch=d<NEAR?0.7:0.42;if(u.crouching)ch-=0.12;sfx.shot();
+  shoot(u){const d=this.pos.distanceTo(u.pos);let ch=(d<NEAR?0.7:0.42)*(TR?1:0.6);if(u.crouching)ch-=0.12;sfx.shot();
     tracer(new THREE.Vector3(this.pos.x+Math.sin(this.face)*0.3,0.78,this.pos.y+Math.cos(this.face)*0.3),new THREE.Vector3(u.pos.x+(Math.random()-.5)*0.3,0.6,u.pos.y+(Math.random()-.5)*0.3));
     if(Math.random()<ch)u.hurt();}
   visuals(){
@@ -1304,7 +1303,7 @@ const TEX=(()=>{const mk=(ch,col)=>{const c=document.createElement('canvas');c.w
 
 function makeNoise(x,z,r,quiet){ring(x,z,r,quiet?'#d8d2b8':'#fff2c0',quiet?0.6:1);
   for(const e of enemies){if(e.dead||e.inCar||e.state==='alert'||e.state==='search')continue;if(Math.hypot(e.pos.x-x,e.pos.y-z)<=r){e.investigate(x,z);e.meter=Math.max(e.meter,0.15);}}}
-function raiseAlarm(x,z,r=18){const was=alarmT>0;alarmT=30;if(!was){toast('UZBUNA!','bad');sfx.siren(true);}
+function raiseAlarm(x,z,r=18){const was=alarmT>0;alarmT=ALARM;if(!was){toast('UZBUNA!','bad');sfx.siren(true);}
   for(const e of enemies){if(e.dead||e.inCar||e.state==='alert')continue;if(Math.hypot(e.pos.x-x,e.pos.y-z)<r)e.search(x,z);}}
 const charges=[];
 function placeCharge(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
