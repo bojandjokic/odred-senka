@@ -21,6 +21,9 @@ Misija se bira na početnom dosijeu ili preko adrese:
 
 - `index.html#trening`: trening „Šumski put”
 - `index.html#kalemegdan`: Operacija Kalemegdan
+- `index.html#skladiste`: Pljačka skladišta
+- `index.html#stanica`: Diverzija na stanici
+- `index.html#atentat`: Atentat
 - dodatak `-en` ili `-sr` bira jezik, na primer `index.html#trening-en`
 
 ## Misije
@@ -30,6 +33,17 @@ Oborite drvo dinamitom kad kurirski automobil priđe, snajperom skinite vozača,
 
 **Operacija Kalemegdan** (okupirani Beograd, septembar 1941.)
 Uništite okupatorsku radio-stanicu u Gornjem gradu i izvucite se automobilom sa Terazija. Na mapi su Kalemegdan sa bedemima, Sahat kulom i kapijom, Knez Mihailova, Kralja Petra sa tramvajem, Dorćol, Dunavski kej i hotel Moskva.
+
+**Pljačka skladišta** (Dorćol, Dunavski kej, oktobar 1941.)
+Utovarite tri sanduka oružja iz ograđenog skladišta u kamion u uličici, pa se svi izvucite kamionom. Svi likovi mogu da nose sanduke (taster P); sa sandukom se kreće sporije i ne može da se čuči.
+
+**Diverzija na stanici** (Glavna železnička stanica, oktobar 1941.)
+Minirajte vagone sa municijom i skretnicu na zapadnom kraju stanice, aktivirajte oba punjenja i izvucite se čamcem preko Save.
+
+**Atentat** (Ulica kralja Milana, novembar 1941.)
+Oficir Gestapoa Oto Kranc (izmišljen lik) dolazi automobilom pred oficirski kasino i neko vreme stoji ispred njega. Eliminišite ga pre nego što ode, pa se izvucite kroz kanalizacioni šaht. Ako se digne uzbuna dok je napolju, beži u auto.
+
+Posle pobede dugme vodi na sledeću misiju: Trening → Kalemegdan → Skladište → Stanica → Atentat.
 
 ## Odred
 

@@ -148,7 +148,8 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
 .keys kbd{font:600 13px 'Oswald';background:#d9c9a0;padding:1px 7px;border-radius:2px;white-space:nowrap}
 .note{font-size:13px;color:#7a6a48}
-.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap;padding-right:150px}
+@media(max-width:600px){.tabs{padding-right:0;margin-top:34px}}
 .tabs button{background:transparent;border:1px solid #9c8a60;color:var(--ink);padding:7px 12px;border-radius:2px;font:600 14px 'Oswald',system-ui,sans-serif;min-height:38px}
 .tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #carInfo{margin-top:6px;font:600 14px 'Oswald',system-ui,sans-serif;color:#9a3a1e}
@@ -170,6 +171,7 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:22px}
 .pgrid figure{margin:0}
 .pgrid canvas{width:100%;height:auto;display:block;border:1px solid #1c1913;background:#e3d9bd}
+.pgrid .side{margin-top:12px;columns:2;column-gap:20px}.pgrid .side h4{margin:0 0 4px;font:900 15px/1.15 'Playfair Display',serif;text-transform:uppercase;column-span:all}.pgrid .side p{margin:0;font-size:14px;line-height:1.38;text-align:justify}
 .pgrid figcaption{font:italic 13.5px/1.35 'Old Standard TT',serif;margin-top:5px;border-bottom:1px solid #1c191355;padding-bottom:6px}
 .pcol p{margin:0 0 10px;font-size:15.5px;line-height:1.42;text-align:justify;hyphens:auto}
 .pcol p.lead::first-letter{float:left;font:900 50px/.8 'Playfair Display',serif;margin:4px 6px 0 0}
@@ -197,7 +199,8 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
   <div class="deck"><span class="sr">Неухватљиви одред ноћу удара на окупатора, а властима се губи сваки траг</span><span class="en">An elusive squad strikes the occupiers by night, and the authorities lose every trace</span></div>
   <div class="pgrid">
     <figure><canvas id="ht" width="880" height="540" role="img" aria-label="Diverzanti postavljaju dinamit pod železnički most dok preko njega prolazi voz"></canvas>
-      <figcaption><span class="sr">Ноћна акција на прузи код Београда. Снимак је стигао у редакцију без потписа.</span><span class="en">A night raid on the railway near Belgrade. The photograph reached our office unsigned.</span></figcaption></figure>
+      <figcaption><span class="sr">Ноћна акција на прузи код Београда. Снимак је стигао у редакцију без потписа.</span><span class="en">A night raid on the railway near Belgrade. The photograph reached our office unsigned.</span></figcaption>
+      <div class="side"><h4><span class="sr">Гестапо појачава патроле</span><span class="en">Gestapo steps up patrols</span></h4><p><span class="sr">Ноћу се по Дорћолу и око Главне железничке станице виде нове патроле. У Улици краља Милана, испред официрског касина, стража је удвостручена. Грађанима се саветује да после полицијског часа не излазе.</span><span class="en">New patrols now walk Dorćol and the streets around the main railway station at night. On King Milan Street, outside the officers' casino, the guard has been doubled. Citizens are advised to stay indoors after curfew.</span></p></div></figure>
     <div class="pcol">
       <p class="lead"><span class="sr">БЕОГРАД, 17. септембра. Током прошле ноћи на више места у граду и околини изведене су нове диверзије. Испод Авале заустављен је курирски аутомобил, а на Калемегдану се, према причама грађана, до зоре чула сирена.</span><span class="en">BELGRADE, Sept. 17. Last night brought new acts of sabotage in and around the city. Below Mount Avala a courier car was stopped, and at Kalemegdan, residents say, the siren wailed until dawn.</span></p>
       <p><span class="sr">Окупаторске власти расписале су награду за сваку вест о људима које народ већ назива Одредом Сенка. Нико не зна колико их је, ни где ће следећи пут ударити.</span><span class="en">The occupation authorities have offered a reward for any word of the people the city already calls the Shadow Squad. No one knows how many they are, or where they will strike next.</span></p>
@@ -206,6 +209,9 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
         <div class="nlabel"><span class="sr">ИЗАБЕРИ ЗАДАТАК</span><span class="en">CHOOSE YOUR MISSION</span></div>
         <button class="mbtn" data-m="trening"><span class="sr">Тренинг: Шумски пут</span><span class="en">Training: The Forest Road</span><small><span class="sr">испод Авале, август 1941.</span><span class="en">below Mount Avala, August 1941</span></small></button>
         <button class="mbtn" data-m="kalemegdan"><span class="sr">Операција Калемегдан</span><span class="en">Operation Kalemegdan</span><small><span class="sr">Београд, септембар 1941.</span><span class="en">Belgrade, September 1941</span></small></button>
+        <button class="mbtn" data-m="skladiste"><span class="sr">Пљачка складишта</span><span class="en">The Warehouse Raid</span><small><span class="sr">Дорћол, октобар 1941.</span><span class="en">Dorćol, October 1941</span></small></button>
+        <button class="mbtn" data-m="stanica"><span class="sr">Диверзија на станици</span><span class="en">Sabotage at the Station</span><small><span class="sr">Главна железничка станица, октобар 1941.</span><span class="en">Main railway station, October 1941</span></small></button>
+        <button class="mbtn" data-m="atentat"><span class="sr">Атентат</span><span class="en">The Assassination</span><small><span class="sr">Улица краља Милана, новембар 1941.</span><span class="en">King Milan Street, November 1941</span></small></button>
       </div>
     </div>
   </div>
@@ -218,7 +224,7 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
 <div id="brief" class="overlay hidden">
   <div class="dossier">
     <div class="stamp" data-en="TOP SECRET">STROGO POVERLJIVO</div>
-    <div class="tabs"><button data-m="trening" data-en="Training: Forest Road">Trening: Šumski put</button><button data-m="kalemegdan" data-en="Operation Kalemegdan">Operacija Kalemegdan</button></div>
+    <div class="tabs"><button data-m="trening" data-en="Training">Trening</button><button data-m="kalemegdan" data-en="Kalemegdan">Kalemegdan</button><button data-m="skladiste" data-en="Warehouse">Skladište</button><button data-m="stanica" data-en="Station">Stanica</button><button data-m="atentat" data-en="Assassination">Atentat</button></div>
     <div id="bT"><div class="en">
     <h2>The Forest Road</h2>
     <p class="sub">Training · forest below Mount Avala, August 1941</p>
@@ -267,6 +273,75 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
     <p><b>Sinhronizovane komande:</b> pritisni T, izdaj po jednu naredbu svakom liku, pa Enter. Likovi zauzmu položaje i udare u istoj sekundi.</p>
     <p>Kontrolni punkt čuva raskrsnicu Knez Mihailove i Kralja Petra, a reflektor sa bedema pretražuje park. Ilegalci javljaju da je istočni bedem tvrđave probijen.</p>
     </div></div>
+    <div id="bS" class="hidden"><div class="en">
+    <h2>The Warehouse Raid</h2>
+    <p class="sub">Operation Warehouse · Dorćol, Danube quay, October 1941</p>
+    <p>The occupiers keep weapons for the Belgrade garrison in a walled depot on the Danube quay, and the partisan units outside the city are short of rifles. Load at least three crates of weapons onto the truck Lisac has parked in the alley behind the depot, then everyone gets away on the truck.</p>
+    <div class="crew">
+      <div><b>Vuk</b> · clears the way with the knife (F) and hides bodies (B).</div>
+      <div><b>Mina</b> · two charges. The searchlight tower can be blown up, but the blast raises the alarm.</div>
+      <div><b>Soko</b> · a fake radio order (Y) draws the guard away from the side door.</div>
+      <div><b>Lisac</b> · binoculars (O). <b>Everyone</b> can carry crates: P by a pile picks one up, P again carries it to the truck.</div>
+    </div>
+    <p>A crate is carried slowly, and you cannot crouch with it. Two guards hold the main gate on the south side. The underground has unlocked a small side door in the eastern wall, facing the alley.</p>
+    </div><div class="sr">
+    <h2>Pljačka skladišta</h2>
+    <p class="sub">Operacija Skladište · Dorćol, Dunavski kej, oktobar 1941.</p>
+    <p>Okupator drži oružje za beogradski garnizon u ograđenom skladištu na Dunavskom keju, a partizanskim odredima van grada nedostaju puške. Utovarite bar tri sanduka oružja u kamion koji je Lisac parkirao u uličici iza skladišta, a zatim se svi izvucite kamionom.</p>
+    <div class="crew">
+      <div><b>Vuk</b> · nožem (F) čisti put i sakriva tela (B).</div>
+      <div><b>Mina</b> · dva punjenja. Kula sa reflektorom može da se digne u vazduh, ali eksplozija diže uzbunu.</div>
+      <div><b>Soko</b> · lažnim radio-nalogom (Y) udaljava stražara od sporednih vrata.</div>
+      <div><b>Lisac</b> · dvogled (O). <b>Svi</b> mogu da nose sanduke: P kod gomile uzima sanduk, ponovo P ga nosi do kamiona.</div>
+    </div>
+    <p>Sanduk se nosi sporo i sa njim ne može da se čuči. Glavnu kapiju na jugu čuvaju dvojica stražara. Ilegalci su otključali mala sporedna vrata u istočnom zidu, prema uličici.</p>
+    </div></div>
+    <div id="bR" class="hidden"><div class="en">
+    <h2>Sabotage at the Station</h2>
+    <p class="sub">Operation Station · Belgrade Main Station, October 1941</p>
+    <p>A train loaded with ammunition for the front stands on the third track of the main station. Mina has to mine the ammunition wagons and the switch at the western end of the yard, so that no train can leave the station for days. Set off both charges together, then escape across the Sava in the boat waiting by the bank.</p>
+    <div class="crew">
+      <div><b>Mina</b> · three charges (X). One detonation (Z) sets them all off.</div>
+      <div><b>Vuk</b> · knife, carrying bodies, a stone.</div>
+      <div><b>Soko</b> · a shot from range and the fake radio order.</div>
+      <div><b>Lisac</b> · binoculars. The wagons on the tracks make good cover.</div>
+    </div>
+    <p>A searchlight on the platform sweeps the western yard and the switch. Guards patrol along the ammunition train and the platform. The boat is on the Sava, southwest of the station.</p>
+    </div><div class="sr">
+    <h2>Diverzija na stanici</h2>
+    <p class="sub">Operacija Stanica · Glavna železnička stanica, oktobar 1941.</p>
+    <p>Na trećem koloseku stanice stoji voz pun municije za front. Mina treba da minira vagone sa municijom i skretnicu na zapadnom kraju stanice, tako da nijedan voz danima ne može da krene. Aktivirajte oba punjenja zajedno, pa se izvucite preko Save čamcem koji čeka uz obalu.</p>
+    <div class="crew">
+      <div><b>Mina</b> · tri punjenja (X). Jedna detonacija (Z) aktivira sva.</div>
+      <div><b>Vuk</b> · nož, nošenje tela, kamen.</div>
+      <div><b>Soko</b> · hitac na daljinu i lažni radio-nalog.</div>
+      <div><b>Lisac</b> · dvogled. Vagoni na koloseku su dobar zaklon.</div>
+    </div>
+    <p>Reflektor sa perona pretražuje zapadni deo stanice i skretnicu. Stražari patroliraju duž municijskog voza i perona. Čamac je na Savi, jugozapadno od stanice.</p>
+    </div></div>
+    <div id="bA" class="hidden"><div class="en">
+    <h2>The Assassination</h2>
+    <p class="sub">Operation Casino · King Milan Street, November 1941</p>
+    <p>Gestapo officer Otto Kranz signs the orders for arrests and executions in Belgrade. Every evening he drives to the officers' casino on King Milan Street. He gets out of the car, stands in front of the casino for a while, then drives on. Eliminate him before he leaves, then escape through the sewer manhole southwest of the casino.</p>
+    <div class="crew">
+      <div><b>Soko</b> · a sniper shot from the park across the street (range 14). The bodyguards will see Kranz fall, so plan the escape first.</div>
+      <div><b>Mina</b> · two charges. A charge where the car parks does the job too.</div>
+      <div><b>Vuk</b> · from behind, the knife is silent.</div>
+      <div><b>Lisac</b> · binoculars, and the fastest runner to the manhole.</div>
+    </div>
+    <p>If the alarm goes up while Kranz is outside, he runs back to the car and is gone. Guards stand in front of the casino and at the checkpoint on the corner.</p>
+    </div><div class="sr">
+    <h2>Atentat</h2>
+    <p class="sub">Operacija Kasino · Ulica kralja Milana, novembar 1941.</p>
+    <p>Oficir Gestapoa Oto Kranc potpisuje naloge za hapšenja i streljanja u Beogradu. Svake večeri dolazi automobilom u oficirski kasino u Ulici kralja Milana. Izađe iz auta, neko vreme stoji ispred kasina, pa nastavlja dalje. Eliminišite ga pre nego što ode, pa se izvucite kroz kanalizacioni šaht jugozapadno od kasina.</p>
+    <div class="crew">
+      <div><b>Soko</b> · snajperom iz parka preko puta (domet 14). Telohranitelji će videti kako Kranc pada, zato prvo isplanirajte bekstvo.</div>
+      <div><b>Mina</b> · dva punjenja. I punjenje na mestu gde auto staje obavlja posao.</div>
+      <div><b>Vuk</b> · s leđa, nož je tih.</div>
+      <div><b>Lisac</b> · dvogled, a i najbrži je do šahta.</div>
+    </div>
+    <p>Ako se digne uzbuna dok je Kranc napolju, on trči nazad u auto i nestaje. Stražari stoje ispred kasina i na punktu na uglu.</p>
+    </div></div>
     <button class="go" id="start" data-en="Start mission">Započni misiju</button> <button class="go" id="toPaper" style="background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #9c8a60" data-en="Back to the front page">Nazad na naslovnu</button>
     <p class="note" style="margin-top:12px" data-en="Played with mouse and keyboard. Controls: H. If you get stuck, J gives a hint (three per mission).">Igra se mišem i tastaturom. Kontrole: taster H. Ako zapneš, taster J daje savet (tri po misiji).</p>
   </div>
@@ -290,6 +365,7 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
       <kbd>Y</kbd><span>Soko: fake radio order, the guard leaves for headquarters</span>
       <kbd>O</kbd><span>Lisac: binoculars, show patrol routes</span>
       <kbd>U</kbd><span>Lisac: get in the car (training)</span>
+      <kbd>P</kbd><span>take a crate / carry it to the truck (Warehouse Raid)</span>
       <kbd>J</kbd><span>hint: what to do next (3 per mission)</span>
       <kbd>T</kbd><span>plan: orders are stored instead of carried out</span>
       <kbd>Enter</kbd><span>run the plan, everyone strikes at once</span>
@@ -314,6 +390,7 @@ body.plan #c{filter:saturate(.75) brightness(.92)}
       <kbd>Y</kbd><span>Soko: lažni radio-nalog, stražar odlazi u komandu</span>
       <kbd>O</kbd><span>Lisac: dvogled, prikazuje putanje patrola</span>
       <kbd>U</kbd><span>Lisac: uđi u auto (trening)</span>
+      <kbd>P</kbd><span>uzmi sanduk / odnesi ga do kamiona (Pljačka skladišta)</span>
       <kbd>J</kbd><span>savet: šta sledeće uraditi (3 po misiji)</span>
       <kbd>T</kbd><span>plan: naredbe se pamte umesto da se izvrše</span>
       <kbd>Enter</kbd><span>izvrši plan, svi udare istovremeno</span>
@@ -384,7 +461,8 @@ const EN={
 'Automobil je vaš. Lisac ga vozi ka Beogradu, a odred se razilazi kroz šumu. Trening završen, spremni ste za Kalemegdan.':'The car is yours. Lisac drives it toward Belgrade while the squad melts into the forest. Training complete: you are ready for Kalemegdan.',
 'Radio-stanica na Kalemegdanu je pala, a Lisac je odvezao odred niz beogradske ulice. Eliminisano stražara: {k}.':'The radio station at Kalemegdan has fallen, and Lisac drove the squad away through the streets of Belgrade. Guards eliminated: {k}.',
 'Neprijatelj vas je ipak primetio.':'The enemy did notice you, though.','Tiho i čisto, za primer.':'Quiet and clean, by the book.',' Iskorišćeni saveti: {n}/3.':' Hints used: {n}/3.',
-'1 naredba':'1 order','Grafika je automatski smanjena da igra teče glatko.':'Graphics quality was lowered automatically to keep the game smooth.','Grafika je dodatno smanjena (bez senki i trave) da igra teče glatko.':'Graphics were lowered further (no shadows or grass) to keep the game smooth.','{n} naredbe':'{n} orders','Sledeći savet':'Next hint','ŠUMSKI PUT':'FOREST ROAD','PREMA BEOGRADU':'TO BELGRADE','PLAN · ':'PLAN · '};
+'1 naredba':'1 order','Grafika je automatski smanjena da igra teče glatko.':'Graphics quality was lowered automatically to keep the game smooth.','Grafika je dodatno smanjena (bez senki i trave) da igra teče glatko.':'Graphics were lowered further (no shadows or grass) to keep the game smooth.','{n} naredbe':'{n} orders','Sledeći savet':'Next hint','ŠUMSKI PUT':'FOREST ROAD','PREMA BEOGRADU':'TO BELGRADE','PLAN · ':'PLAN · ',
+'Pljačka skladišta':'The Warehouse Raid','Diverzija na stanici':'Sabotage at the Station','Atentat':'The Assassination','Utovari sanduke u kamion':'Load the crates onto the truck','Svi do kamiona u uličici':'Everyone to the truck in the alley','Miniraj municijski voz':'Mine the ammunition train','Miniraj skretnicu':'Mine the switch','Svi do čamca na Savi':'Everyone to the boat on the Sava','Eliminiši oficira Gestapoa':'Eliminate the Gestapo officer','Svi do šahta kanalizacije':'Everyone to the sewer manhole','Sanduk je u rukama. Nosi ga do kamiona (P).':'Crate in hand. Carry it to the truck (P).','Sanduk je utovaren ({n}/3).':'Crate loaded ({n}/3).','Tri sanduka su u kamionu! Svi do kamiona!':'Three crates are on the truck! Everyone to the truck!','Nema više sanduka.':'No crates left.','Ruke su zauzete telom.':'Hands are full with a body.','Ne može da čučne dok nosi sanduk.':'Cannot crouch while carrying a crate.','nosi sanduk':'carrying a crate','Sanduk':'Crate','Odnesi sanduk':'Carry crate','Municijski voz je odleteo u vazduh!':'The ammunition train has gone up!','Skretnica je razneta!':'The switch is blown!','Oba cilja su uništena! Svi do čamca na Savi!':'Both targets are destroyed! Everyone to the boat on the Sava!','Kranc stiže za {n} s':'Kranz arrives in {n} s','Kranc stiže':'Kranz is arriving','Automobil Gestapoa ulazi u ulicu!':'The Gestapo car turns into the street!','Kranc izlazi iz auta.':'Kranz gets out of the car.','Kranc odlazi za {n} s':'Kranz leaves in {n} s','Kranc odlazi!':'Kranz is leaving!','Kranc beži ka autu!':'Kranz is running for the car!','Kranc se vraća u auto.':'Kranz walks back to the car.','Kranc je mrtav':'Kranz is dead','Kranc beži u kasino!':'Kranz is running into the casino!','Automobil je uništen':'The car is destroyed','Oficir Gestapoa je mrtav! Svi do šahta!':'The Gestapo officer is dead! Everyone to the manhole!','Automobil je odleteo u vazduh!':'The car has been blown up!','Kranc je otišao živ. Prilika je propuštena.':'Kranz got away alive. The chance is lost.','Kranc se sklonio u kasino. Prilika je propuštena.':'Kranz took cover inside the casino. The chance is lost.','Kamion pun pušaka izlazi iz Dorćola, a oružje već sutra stiže partizanima. Eliminisano stražara: {k}.':'The truck, loaded with rifles, rolls out of Dorćol, and by tomorrow the weapons reach the partisans. Guards eliminated: {k}.','Municijski voz gori, skretnica je razneta, a odred je čamcem prešao Savu. Nijedan voz neće krenuti danima. Eliminisano stražara: {k}.':'The ammunition train is burning, the switch is wrecked, and the squad has crossed the Sava by boat. No train will leave for days. Guards eliminated: {k}.','Oto Kranc više neće potpisivati naloge, a odred je nestao u beogradskoj kanalizaciji. Eliminisano neprijatelja: {k}.':'Otto Kranz will sign no more orders, and the squad has vanished into the sewers of Belgrade. Enemies eliminated: {k}.','Sledeća misija: ':'Next mission: ','Telohranitelji su videli Kranca kako pada!':'The bodyguards saw Kranz go down!','KAMION':'TRUCK','KAPIJA':'GATE','VRATA':'DOOR','SANDUCI':'CRATES','SEVER':'NORTH','PERON':'PLATFORM','MUNICIJA':'AMMO','ZAKLON':'COVER','SKRETNICA':'SWITCH','ČAMAC':'BOAT','PARK':'PARK','KRANC':'KRANZ','ŠAHT':'MANHOLE','ULIČICA':'ALLEY'};
 const EN_RE=[[/^Plan za (.+) obrisan\.$/,'Plan for $1 cleared.'],[/^Lisac je za volanom, sa još (\d+) u autu\. Pravac Beograd!$/,'Lisac is at the wheel with $1 more in the car. Heading for Belgrade!'],
   [/^(.+) je pogođena?!$/,'$1 has been hit!'],[/^(.+) je pala? u borbi\.$/,'$1 has fallen in battle.'],[/^plan: (.+)$/,'plan: $1']];
 function tr(str,v){if(str==null)return str;let r=str;if(LANG==='en'){if(EN[str]!=null)r=EN[str];else for(const[re,rp]of EN_RE){if(re.test(str)){r=str.replace(re,rp);break;}}}if(v)r=r.replace(/\{(\w+)\}/g,(_,k)=>v[k]);return r;}
@@ -416,15 +494,25 @@ const set=(x,z,t)=>{if(inB(x,z))grid[z*W+x]=t;};
 const fill=(x0,z0,x1,z1,t)=>{for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)set(x,z,t);};
 const walk=(x,z)=>MOVE[at(x,z)]===1;
 const tileOf=p=>at(Math.floor(p.x),Math.floor(p.y));
-const inFort=(x,z)=>x>=4&&x<=19&&z>=3&&z<=12,inCompound=inFort;
-const inPark=(x,z)=>(x>=3&&x<=19&&z>=2&&z<=17)||(x>=20&&x<=21&&z>=3&&z<=13);
-const TR=HASH.startsWith('trening');
+const inFort=(x,z)=>KM&&x>=4&&x<=19&&z>=3&&z<=12,inCompound=inFort;
+const inPark=(x,z)=>PARKS.some(([a,b,c,d])=>x>=a&&x<=c&&z>=b&&z<=d);
+const MIS=(HASH.match(/^(trening|kalemegdan|skladiste|stanica|atentat)/)||[0,'kalemegdan'])[1];
+const TR=MIS==='trening',KM=MIS==='kalemegdan',SK=MIS==='skladiste',ST=MIS==='stanica',AT=MIS==='atentat';
+const MNAMES={trening:['Trening: Šumski put','Training: The Forest Road'],kalemegdan:['Operacija Kalemegdan','Operation Kalemegdan'],skladiste:['Pljačka skladišta','The Warehouse Raid'],stanica:['Diverzija na stanici','Sabotage at the Station'],atentat:['Atentat','The Assassination']};
+const mname=m=>MNAMES[m][LANG==='en'?1:0];
 let houses=[],CRATES=[],LITFAS=[],START,ENEMIES,keyPts,TREE=null,ROAD=null;
-const TW={x:9,z:6},WTP={x:14.5,z:11.5},CARP={x:20.5,z:30};
+let TW={x:9,z:6},WTP={x:14.5,z:11.5},CARP={x:20.5,z:30},EXTP={x:20.5,z:30},HASSL=!TR,SLR=[-0.7,1.7,7],CAM0=TR?[17,11]:[39,27],
+  LAMPS=TR?[]:[[10.6,13.6,1],[13.4,13.6,0],[19.6,24.4,0],[22.4,27.4,1],[24.5,17.4,0],[30.6,10.5,1],[33.4,24.4,0]],
+  RALLY=[[32.5,16.5],[21.5,23.5],[15.5,6.5],[36.5,9.5]],PARKS=[[3,2,19,17],[20,3,21,13]],MLABELS=[],
+  LOOT=[],TRUCKP=null,AMMO=null,SWITCHP=null,BOATP=null,OPARK=null,OSTAND=null,WAGONS=[],RAILS=[];
 const treeT=[],bushT=[];
 const near=(x,z,r,list)=>list.some(([a,b])=>Math.abs(a-x)<=r&&Math.abs(b-z)<=r);
 const adjRoad=(x,z)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>at(x+a,z+b)===T.R);
-if(!TR){
+function greenery(zones,tD,bD){for(const[x0,z0,x1,z1]of zones)for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){if(at(x,z)!==T.G||near(x,z,1,keyPts))continue;const r=R();
+  if(r<tD&&!adjRoad(x,z)){set(x,z,T.TR);treeT.push([x,z]);}else if(r<tD+bD){set(x,z,T.B);bushT.push([x,z]);}}}
+function pave(){for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(at(x,z)===T.G&&!inPark(x,z))set(x,z,T.V);}
+function bush(x,z){set(x,z,T.B);bushT.push([x,z]);}
+if(KM){
 fill(0,0,W-1,H-1,T.G);
 fill(0,0,2,H-1,T.W); fill(0,0,W-1,1,T.W);           // Sava i Dunav
 fill(20,2,43,2,T.R);                                // Dunavski kej
@@ -479,7 +567,7 @@ for(let z=2;z<H;z++)for(let x=3;x<W;x++){
   if(R()<d){set(x,z,T.B);bushT.push([x,z]);}
 }
 set(20,6,T.B);set(20,8,T.B);bushT.push([20,6],[20,8]);
-} else {
+} else if(TR){
   // ŠUMSKI PUT ISPOD AVALE
   fill(0,0,W-1,H-1,T.G);
   fill(2,2,6,5,T.W);fill(3,6,5,6,T.W);
@@ -497,6 +585,123 @@ set(20,6,T.B);set(20,8,T.B);bushT.push([20,6],[20,8]);
     let d=.4;if(x>=19&&x<=25&&z>=9&&z<=13)d=.14;if(R()<d){set(x,z,T.TR);treeT.push([x,z]);}}
   for(let z=0;z<H;z++)for(let x=0;x<W;x++){if(at(x,z)!==T.G||near(x,z,0,keyPts))continue;
     let d=.1;if(segD(x+.5,z+.5)<2.7)d=.38;if(R()<d){set(x,z,T.B);bushT.push([x,z]);}}
+} else if(SK){
+  // SKLADIŠTE NA DUNAVSKOM KEJU (DORĆOL)
+  fill(0,0,W-1,H-1,T.G);
+  fill(0,0,W-1,1,T.W);                                  // Dunav
+  fill(0,2,W-1,2,T.R);                                  // Dunavski kej
+  fill(26,3,28,17,T.R);                                 // uličica iza skladišta
+  fill(31,3,32,31,T.R);                                 // Cara Dušana
+  fill(0,18,W-1,19,T.R);                                // Jevrejska
+  fill(0,25,W-1,26,T.R);                                // Dubrovačka
+  for(let x=5;x<=25;x++){set(x,4,T.C);set(x,15,T.C);}
+  for(let z=4;z<=15;z++){set(5,z,T.C);set(25,z,T.C);}
+  set(14,15,T.R);set(15,15,T.R);                        // glavna kapija
+  set(25,9,T.G);                                        // sporedna vrata
+  houses=[{x0:7,z0:6,x1:13,z1:9,s:'hall',n:'1'},{x0:17,z0:6,x1:23,z1:9,s:'hall',n:'2'},{x0:7,z0:12,x1:9,z1:13,f:2},
+    {x0:34,z0:4,x1:38,z1:8,f:3},{x0:40,z0:4,x1:42,z1:9,f:2},{x0:34,z0:11,x1:37,z1:16,f:3},{x0:39,z0:12,x1:42,z1:16,f:2},
+    {x0:3,z0:21,x1:9,z1:23,f:3},{x0:12,z0:21,x1:18,z1:23,f:2,sign:'KAFANA',signSide:'n'},{x0:21,z0:21,x1:28,z1:23,f:3},{x0:34,z0:21,x1:42,z1:23,f:3},
+    {x0:3,z0:28,x1:10,z1:31,f:3},{x0:13,z0:28,x1:19,z1:31,f:2},{x0:22,z0:28,x1:28,z1:31,f:3},{x0:35,z0:28,x1:38,z1:31,f:2}];
+  houses.forEach(h=>fill(h.x0,h.z0,h.x1,h.z1,T.H));
+  LOOT=[{x:11,z:11},{x:19,z:11},{x:22,z:13}];LOOT.forEach(p=>set(p.x,p.z,T.X));
+  CRATES=[[12,13],[17,13],[20,5],[10,5],[6,13]];CRATES.forEach(([x,z])=>set(x,z,T.X));
+  TRUCKP={x:29.5,z:9.5};fill(29,8,29,11,T.X);EXTP={x:27.4,z:9.5};
+  WTP={x:24.5,z:14.5};set(24,14,T.X);SLR=[-3.05,-1.65,6.5];
+  set(13,16,T.S);set(16,16,T.S);
+  LITFAS=[[30,21],[11,24]];LITFAS.forEach(([x,z])=>set(x,z,T.X));
+  PARKS=[[0,3,4,17],[6,16,12,17],[17,16,25,17],[30,3,30,7]];
+  START=[[40,27],[41,27],[42,27],[39,27]];CAM0=[37,22];
+  ENEMIES=[
+    {k:'soldier',at:[14,16],face:0,scan:[0,0.7,-0.3]},
+    {k:'soldier',at:[15,16],face:0,scan:[0,-0.7,0.3]},
+    {k:'soldier',at:[24,7],route:[[24,7],[24,12]]},
+    {k:'soldier',at:[7,10],route:[[7,10],[23,10]]},
+    {k:'soldier',at:[15,6],route:[[15,6],[15,13]]},
+    {k:'officer',at:[10,12],route:[[10,12],[10,14],[13,14],[10,14]]},
+    {k:'soldier',at:[4,3],route:[[4,3],[30,3]]},
+    {k:'soldier',at:[31,4],route:[[31,4],[31,17]]},
+    {k:'soldier',at:[3,20],route:[[3,20],[25,20]]},
+    {k:'soldier',at:[21,13],face:-Math.PI/2,scan:[-1.57,-0.8,-2.3]}];
+  keyPts=[...START,[25,9],[26,9],[24,9],[28,9],[28,10]];LOOT.forEach(p=>keyPts.push([p.x-1,p.z],[p.x+1,p.z],[p.x,p.z-1],[p.x,p.z+1]));
+  ENEMIES.forEach(e=>{(e.route||[e.at]).forEach(q=>keyPts.push(q));});
+  greenery(PARKS,.18,.3);pave();bush(30,9);bush(30,10);
+  RALLY=[[2,10],[41,10],[20,27],[33,30]];
+  LAMPS=[[12.6,17.4,1],[17.4,17.4,0],[29.6,3.4,1],[30.4,17.4,0],[24.4,24.4,1],[38.4,24.4,0],[29.6,13.4,0]];
+  MLABELS=[['DUNAVSKI KEJ',38,2.5,13,.3],['DUNAV',20,0.9,28,.16],['CARA DUŠANA',31.5,12,14,.3,-Math.PI/2],['JEVREJSKA',22,18.5,14,.3],['DORĆOL',37,25.5,22,.22]];
+} else if(ST){
+  // GLAVNA ŽELEZNIČKA STANICA
+  fill(0,0,W-1,H-1,T.G);
+  fill(0,0,2,H-1,T.W);                                  // Sava
+  fill(3,0,3,H-1,T.R);                                  // obala
+  fill(4,6,W-1,15,T.R);                                 // koloseci (šljunak)
+  fill(4,23,W-1,24,T.R);                                // Savski trg
+  RAILS=[7,10,13];
+  houses=[{x0:10,z0:18,x1:34,z1:21,f:3,s:'station',sign:'BEOGRAD',signSide:'n'},
+    {x0:38,z0:17,x1:42,z1:20,f:2},{x0:4,z0:26,x1:10,z1:31,f:3},{x0:33,z0:26,x1:42,z1:31,f:3},
+    {x0:22,z0:1,x1:26,z1:3,s:'wood'},{x0:34,z0:1,x1:37,z1:3,s:'wood'},{x0:8,z0:2,x1:9,z1:3,s:'stone'}];
+  houses.forEach(h=>fill(h.x0,h.z0,h.x1,h.z1,T.H));
+  WAGONS=[{x0:9,x1:12,z:7,k:'box'},{x0:14,x1:17,z:7,k:'box'},{x0:30,x1:33,z:7,k:'flat'},
+    {x0:14,x1:16,z:13,k:'box'},{x0:18,x1:20,z:13,k:'ammo'},{x0:22,x1:24,z:13,k:'ammo'},{x0:26,x1:28,z:13,k:'box'},{x0:30,x1:33,z:13,k:'loco'}];
+  WAGONS.forEach(w=>fill(w.x0,w.z,w.x1,w.z,T.X));
+  AMMO={x:21.5,z:13.5};SWITCHP={x:6.5,z:10.5};set(6,9,T.X);
+  fill(40,3,41,4,T.X);                                  // vodotoranj
+  WTP={x:8.5,z:16.5};set(8,16,T.X);SLR=[2.2,3.7,6.5];
+  EXTP={x:3.5,z:27.5};BOATP={x:1.5,z:27.5};
+  LITFAS=[[20,22],[32,25]];LITFAS.forEach(([x,z])=>set(x,z,T.X));
+  PARKS=[[4,0,43,5],[14,25,30,31]];
+  START=[[40,22],[41,22],[42,22],[39,22]];CAM0=[36,18];
+  ENEMIES=[
+    {k:'soldier',at:[10,17],route:[[10,17],[35,17]]},
+    {k:'soldier',at:[14,12],route:[[14,12],[29,12]]},
+    {k:'soldier',at:[21,14],face:0,scan:[0,0.9,-0.9]},
+    {k:'soldier',at:[35,13],face:-Math.PI/2,scan:[-1.57,-0.9,-2.2]},
+    {k:'soldier',at:[7,12],face:Math.PI/2,scan:[1.57,0.7,2.5]},
+    {k:'soldier',at:[8,10],route:[[8,10],[38,10]]},
+    {k:'soldier',at:[3,15],route:[[3,15],[3,30]]},
+    {k:'soldier',at:[12,23],route:[[12,23],[30,23]]},
+    {k:'officer',at:[6,5],route:[[6,5],[30,5]]}];
+  keyPts=[...START,[3,27],[4,27],[5,10],[6,10],[7,10],[5,11],[6,11]];for(let x=18;x<=25;x++)keyPts.push([x,12],[x,14]);
+  ENEMIES.forEach(e=>{(e.route||[e.at]).forEach(q=>keyPts.push(q));});
+  greenery(PARKS,.2,.28);pave();
+  RALLY=[[18,4],[41,8],[12,25],[37,24]];
+  LAMPS=[[12.5,17.8,1],[20.5,17.8,0],[28.5,17.8,1],[36.4,17.4,0],[3.6,22.4,1],[24.4,25.6,0]];
+  MLABELS=[['SAVA',1.4,16,28,.18,-Math.PI/2],['KARAĐORĐEVA',3.5,21,12,.3,-Math.PI/2],['SAVSKI TRG',26,23.5,15,.3]];
+} else if(AT){
+  // ULICA KRALJA MILANA, OFICIRSKI KASINO
+  fill(0,0,W-1,H-1,T.G);
+  fill(0,2,W-1,3,T.R);                                  // gornja ulica
+  fill(0,17,W-1,18,T.R);                                // Kralja Milana
+  fill(0,26,W-1,27,T.R);                                // donja ulica
+  fill(6,0,7,H-1,T.R);fill(34,0,35,H-1,T.R);           // poprečne ulice
+  houses=[{x0:0,z0:5,x1:4,z1:13,f:3},{x0:9,z0:5,x1:14,z1:13,f:3},{x0:16,z0:5,x1:26,z1:13,f:3,s:'club',sign:'KASINO',signSide:'s'},
+    {x0:28,z0:5,x1:32,z1:13,f:3},{x0:37,z0:5,x1:42,z1:13,f:2},
+    {x0:9,z0:20,x1:19,z1:24,f:3},{x0:37,z0:20,x1:42,z1:24,f:3},{x0:0,z0:20,x1:4,z1:24,f:2},
+    {x0:0,z0:29,x1:4,z1:31,f:2},{x0:9,z0:29,x1:19,z1:31,f:3},{x0:22,z0:29,x1:31,z1:31,f:3},{x0:37,z0:29,x1:42,z1:31,f:2}];
+  houses.forEach(h=>fill(h.x0,h.z0,h.x1,h.z1,T.H));
+  set(33,16,T.S);set(36,16,T.S);
+  LITFAS=[[20,20],[36,25]];LITFAS.forEach(([x,z])=>set(x,z,T.X));
+  OPARK={x:21.5,z:17.5};OSTAND={x:21.5,z:14.5};EXTP={x:6.5,z:29.5};HASSL=false;
+  PARKS=[[22,20,31,24],[16,14,26,15]];
+  START=[[39,4],[40,4],[41,4],[42,4]];CAM0=[36,10];
+  ENEMIES=[
+    {k:'officer',at:[47,17],target:true,hidden:true},
+    {k:'soldier',at:[19,14],face:0,scan:[0,0.6,-0.6]},
+    {k:'soldier',at:[24,14],face:0,scan:[0,-0.6,0.6]},
+    {k:'soldier',at:[8,19],route:[[8,19],[33,19]]},
+    {k:'soldier',at:[34,16],face:-Math.PI/2,scan:[-1.57,-0.9,-2.3]},
+    {k:'soldier',at:[35,19],face:Math.PI,scan:[3.14,2.5,3.8]},
+    {k:'soldier',at:[8,3],route:[[8,3],[33,3]]},
+    {k:'soldier',at:[21,25],route:[[21,25],[33,25]]},
+    {k:'soldier',at:[1,28],route:[[1,28],[16,28]]},
+    {k:'soldier',at:[15,8],route:[[15,8],[15,16]]}];
+  keyPts=[...START,[21,14],[21,15],[22,15],[21,16],[6,29],[27,14]];
+  ENEMIES.forEach(e=>{(e.route||[e.at]).forEach(q=>keyPts.push(q));});
+  greenery([[22,20,31,24]],.22,.35);
+  for(let x=16;x<=26;x++)if(x<21||x>22)bush(x,15);bush(16,14);bush(26,14);bush(27,12);bush(27,15);
+  pave();
+  RALLY=[[2,16],[41,26],[12,2],[20,28]];
+  LAMPS=[[12.6,16.4,1],[19.4,16.6,0],[23.6,16.6,1],[30.4,16.4,0],[28.4,19.6,0],[8.6,25.4,1],[36.6,25.4,0]];
+  MLABELS=[['KRALJA MILANA',11,17.55,15,.3],['KRALJA MILANA',30,17.55,15,.3],['SLAVIJA',40,26.5,22,.2]];
 }
 
 await stage(24,'map');
@@ -758,7 +963,7 @@ function groundTexture(){
   for(let z=0;z<H;z++)for(let i=0;i<W;i++){
     const t=at(i,z);let col=grass[(i*7+z*13)%4];
     if(inFort(i,z))col=['#6f8443','#768a49','#6a7f40'][(i+z)%3];
-    if(t===T.R)col=TR?'#7d6748':'#6d675e';if(t===T.V||(t===T.X||t===T.S)&&!inPark(i,z))col='#9b958a';if(t===T.W)col='#b8a378';if(t===T.H)col='#5e5a52';if(t===T.C)col='#8a8068';
+    if(t===T.R)col=TR?'#7d6748':ST&&z>=6&&z<=15&&i>=4?'#6f6352':'#6d675e';if(t===T.V||(t===T.X||t===T.S)&&!inPark(i,z))col='#9b958a';if(t===T.W)col='#b8a378';if(t===T.H)col='#5e5a52';if(t===T.C)col='#8a8068';
     x.fillStyle=col;x.fillRect(i*px,z*px,px,px);
   }
   x.filter='blur(4px)';x.drawImage(c,0,0);x.filter='none';
@@ -768,13 +973,17 @@ function groundTexture(){
     else if(t===T.G||t===T.B||t===T.TR){for(let k=0;k<6;k++){x.fillStyle=R()<.5?'#4b6a2c':'#7a9a4c';x.fillRect(X+R()*px,Z+R()*px,2+R()*3,2+R()*3);}
       if(R()<.12&&!inFort(i,z)){x.fillStyle=['#e8e2c0','#d9b44a','#c46a5a'][Math.floor(R()*3)];x.fillRect(X+R()*px,Z+R()*px,3,3);}}
   }
-  if(!TR)for(const zz of[18.35,18.65]){x.strokeStyle='#3e3a35';x.lineWidth=2.5;}
-  if(!TR)for(const zz of[18.35,18.65]){x.beginPath();x.moveTo(3*px,zz*px);x.lineTo(44*px,zz*px);x.stroke();}
+  if(ST){for(const r of RAILS){x.fillStyle='#3e3024';for(let X=9*px;X<W*px;X+=9)x.fillRect(X,(r+0.14)*px,4,px*0.72);
+    x.strokeStyle='#b8b4aa';x.lineWidth=2.5;for(const o of[0.3,0.7]){x.beginPath();x.moveTo(W*px,(r+o)*px);x.lineTo(9*px,(r+o)*px);x.lineTo(5*px,(10+o)*px);x.lineTo(3.6*px,(10+o)*px);x.stroke();}}
+    x.fillStyle='#d8d0bc';x.fillRect(8*px,15.9*px,29*px,3);}
+  if(KM)for(const zz of[18.35,18.65]){x.strokeStyle='#3e3a35';x.lineWidth=2.5;}
+  if(KM)for(const zz of[18.35,18.65]){x.beginPath();x.moveTo(3*px,zz*px);x.lineTo(44*px,zz*px);x.stroke();}
   x.textAlign='center';x.textBaseline='middle';
   const lab=(t,cx,cz,size,a,rot=0)=>{x.save();x.translate(cx*px,cz*px);x.rotate(rot);x.font=`600 ${size}px Oswald, sans-serif`;x.fillStyle=`rgba(255,248,230,${a})`;x.fillText(t,0,0);x.restore();};
   if(TR){lab(tr('ŠUMSKI PUT'),33,20.5,15,.3);lab('AVALA',30,26,30,.18);lab(tr('PREMA BEOGRADU'),39,21.3,13,.32);}
-  else{lab('KNEZ MIHAILOVA',21,23,15,.3,-Math.PI/2);lab('KRALJA PETRA',36,19,15,.3);lab('VUKA KARADŽIĆA',37,26,15,.3);lab('CARA DUŠANA',32,10,15,.3,-Math.PI/2);lab('DUNAVSKI KEJ',26,2.5,13,.3);
+  else if(KM){lab('KNEZ MIHAILOVA',21,23,15,.3,-Math.PI/2);lab('KRALJA PETRA',36,19,15,.3);lab('VUKA KARADŽIĆA',37,26,15,.3);lab('CARA DUŠANA',32,10,15,.3,-Math.PI/2);lab('DUNAVSKI KEJ',26,2.5,13,.3);
   lab('KALEMEGDAN',7,15.6,30,.2);lab('TERAZIJE',17.5,27.5,22,.22);lab('DORĆOL',39,27.5,24,.2);}
+  else MLABELS.forEach(a=>lab(...a));
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;return tex;
 }
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshLambertMaterial({map:groundTexture()}));
@@ -852,9 +1061,9 @@ function awning(par,L,colA,colB){const a=new THREE.Group();a.rotation.order='YXZ
   for(let k=0;k<n;k++)mesh(a,new THREE.BoxGeometry(L/n,0.035,0.46),k%2?colB:colA,-L/2+(k+0.5)*L/n,0,0.23,false);
   const v=mesh(a,new THREE.BoxGeometry(L,0.09,0.02),colA,0,-0.04,0.46,false);mergeLocal(a);awnings.push({g:a,ph:R()*6});return a;}
 function cityBuilding(h){
-  const w=h.x1-h.x0+1,d=h.z1-h.z0+1,cx=h.x0+w/2,cz=h.z0+d/2,f=h.f,wh=f*1.55+0.2,mo=h.s==='moskva',rowH=wh/f;
+  const w=h.x1-h.x0+1,d=h.z1-h.z0+1,cx=h.x0+w/2,cz=h.z0+d/2,f=h.f,wh=f*1.55+0.2,mo=h.s==='moskva'||h.s==='station'||h.s==='club',dome=h.s==='moskva',rowH=wh/f;
   const g=new THREE.Group();g.position.set(cx,0,cz);scene.add(g);
-  const col=mo?'#efe2c6':CITYC[Math.floor(R()*CITYC.length)],off=Math.floor(R()*4)/4,fv=mo?2:rint(0,2);
+  const col=h.s==='station'?'#e2d2ae':h.s==='club'?'#efe0d4':mo?'#efe2c6':CITYC[Math.floor(R()*CITYC.length)],off=Math.floor(R()*4)/4,fv=mo?2:rint(0,2);
   const sx=facMat(col,d,f,off,fv),sz=facMat(col,w,f,off+0.25,fv),pl=M(col);
   const wall=new THREE.Mesh(new THREE.BoxGeometry(w-0.08,wh,d-0.08),[sx,sx,pl,pl,sz,sz]);wall.position.y=wh/2;wall.castShadow=wall.receiveShadow=true;g.add(wall);ink(wall);hull(wall);
   ink(mesh(g,new THREE.BoxGeometry(w,0.32,d),M('#8d8577'),0,0.16,0));
@@ -900,25 +1109,39 @@ function cityBuilding(h){
     mesh(g,new THREE.BoxGeometry(w-0.1,0.02,d-0.1),M('#6d6a62'),0,y0+0.01,0,false);
     if(R()<.6){const tk=new THREE.Group();tk.position.set((R()-.5)*(w-1.4),y0,(R()-.5)*(d-1.4));g.add(tk);for(const[a,b]of[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])mesh(tk,new THREE.BoxGeometry(0.04,0.4,0.04),M('#3a3a3a'),a,0.2,b,false);ink(mesh(tk,new THREE.CylinderGeometry(0.3,0.3,0.5,14),M('#7a6a58'),0,0.65,0));ink(mesh(tk,new THREE.ConeGeometry(0.32,0.2,14),M('#5b6066'),0,1.0,0),40);}}
   for(let k=0;k<rint(1,3);k++){const ox=(R()-.5)*(w-1.2),oz=(R()-.5)*(d-1.2);ink(mesh(g,new THREE.BoxGeometry(0.24,0.7,0.24),M('#8a5a44'),ox,wh+0.42,oz));mesh(g,new THREE.BoxGeometry(0.3,0.06,0.3),M('#5a3a2e'),ox,wh+0.79,oz);if(R()<.55)chimneys.push(new THREE.Vector3(cx+ox,wh+0.85,cz+oz));}
-  if(mo){const dx=-w/2+0.7,dz=-d/2+0.7;ink(mesh(g,cyl(0.62,0.62,0.6,24),M('#efe2c6'),dx,wh+0.35,dz),40);
+  if(dome){const dx=-w/2+0.7,dz=-d/2+0.7;ink(mesh(g,cyl(0.62,0.62,0.6,24),M('#efe2c6'),dx,wh+0.35,dz),40);
     mesh(g,sph(0.66,28,18,0,Math.PI*2,0,Math.PI/2),M('#5f9488'),dx,wh+0.65,dz);mesh(g,new THREE.ConeGeometry(0.06,0.5,10),M('#c9a24a'),dx,wh+1.55,dz);}
   if(h.sign){const pw=Math.min((h.signSide==='w'?d:w)*0.8,3.4),pm=new THREE.Mesh(new THREE.PlaneGeometry(pw,pw*0.19),new THREE.MeshBasicMaterial({map:signTex(h.sign)}));
-    if(h.signSide==='w'){pm.position.set(-w/2-0.07,wh-0.6,0);pm.rotation.y=-Math.PI/2;}else{pm.position.set(0,rowH*1.02,-d/2-0.07);pm.rotation.y=Math.PI;}g.add(pm);
+    if(h.signSide==='w'){pm.position.set(-w/2-0.07,wh-0.6,0);pm.rotation.y=-Math.PI/2;}else if(h.signSide==='s'){pm.position.set(0,rowH*1.02,d/2+0.07);pm.rotation.y=0;}else{pm.position.set(0,rowH*1.02,-d/2-0.07);pm.rotation.y=Math.PI;}g.add(pm);
     const L=(h.signSide==='w'?d:w)*0.7,a=awning(g,L,'#b33a2e','#efe7d6');
-    if(h.signSide==='w'){a.position.set(-w/2-0.04,rowH*0.84,0);a.rotation.y=-Math.PI/2;}else{a.position.set(0,rowH*0.84,-d/2-0.04);a.rotation.y=Math.PI;}a.userData.base=0.35;}
+    if(h.signSide==='w'){a.position.set(-w/2-0.04,rowH*0.84,0);a.rotation.y=-Math.PI/2;}else if(h.signSide==='s'){a.position.set(0,rowH*0.84,d/2+0.04);a.rotation.y=0;}else{a.position.set(0,rowH*0.84,-d/2-0.04);a.rotation.y=Math.PI;}a.userData.base=0.35;}
   fadeable(g);
 }
 // blok se deli na više zgrada različite visine, boje i krova
 function cityBlock(h){
   const w=h.x1-h.x0+1,d=h.z1-h.z0+1,alongX=w>=d,L=alongX?w:d;
-  if(h.s==='moskva'||L<4){cityBuilding(h);return;}
+  if(h.s==='moskva'||h.s==='station'||h.s==='club'||L<4){cityBuilding(h);return;}
   const segs=[];let rem=L;while(rem>0){const n=rem<=3?rem:rem===4?2:rint(2,3);segs.push(n);rem-=n;}
   let o=0;segs.forEach((n,i)=>{const sub=alongX?{x0:h.x0+o,x1:h.x0+o+n-1,z0:h.z0,z1:h.z1}:{x0:h.x0,x1:h.x1,z0:h.z0+o,z1:h.z0+o+n-1};
     sub.f=clamp(h.f+rint(-1,1),2,4);if(i===0&&h.sign){sub.sign=h.sign;sub.signSide=h.signSide;sub.f=Math.max(sub.f,2);}cityBuilding(sub);o+=n;});
 }
-houses.forEach(h=>h.s==='wood'?house({...h,s:3}):h.s==='stone'?house({...h,s:2}):cityBlock(h));
+// skladišna hala od cigle
+function hall(h){const w=h.x1-h.x0+1,d=h.z1-h.z0+1,cx=h.x0+w/2,cz=h.z0+d/2,wh=2.6;const g=new THREE.Group();g.position.set(cx,0,cz);scene.add(g);
+  const brick=M('#9a5a40'),trim=M('#cdbfa2');
+  const wall=mesh(g,new THREE.BoxGeometry(w-0.08,wh,d-0.08),brick,0,wh/2,0);ink(wall);hull(wall);
+  ink(mesh(g,new THREE.BoxGeometry(w+0.12,0.14,d+0.12),trim,0,wh,0));ink(mesh(g,new THREE.BoxGeometry(w+0.02,0.3,d+0.02),M('#6d6458'),0,0.15,0));
+  for(let x=-w/2+0.7;x<w/2-0.4;x+=1.1)for(const sd of[-1,1]){mesh(g,new THREE.BoxGeometry(0.55,0.36,0.04),M('#e2dccd'),x,wh-0.55,sd*(d/2-0.02),false);mesh(g,new THREE.BoxGeometry(0.46,0.28,0.05),M('#2a3540'),x,wh-0.55,sd*(d/2-0.015),false);}
+  for(let k=0;k<Math.floor(w/3);k++){const x=-w/2+1.5+k*3;const dg=new THREE.Group();dg.position.set(x,0,d/2-0.02);g.add(dg);
+    ink(mesh(dg,new THREE.BoxGeometry(1.5,1.75,0.06),M('#4f5a3c'),0,0.88,0.02));for(let q=-2;q<=2;q++)mesh(dg,new THREE.BoxGeometry(0.03,1.7,0.07),M('#3a4430'),q*0.3,0.88,0.03,false);
+    mesh(dg,new THREE.BoxGeometry(1.8,0.08,0.12),M('#2a2a2a'),0,1.82,0.05,false);}
+  const pm=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.42),new THREE.MeshBasicMaterial({map:signTex('MAGACIN '+h.n)}));pm.position.set(-w/2+1.2+(w>6?2.7:0),2.1,d/2+0.03);g.add(pm);
+  const sh=new THREE.Shape();sh.moveTo(-d/2-0.2,0);sh.lineTo(d/2+0.2,0);sh.lineTo(0,0.95);sh.closePath();
+  const rg=new THREE.ExtrudeGeometry(sh,{depth:w+0.3,bevelEnabled:false});rg.translate(0,0,-(w+0.3)/2);const roof=mesh(g,rg,[brick,M('#6a6e6a')],0,wh+0.07,0);roof.rotation.y=Math.PI/2;ink(roof,20);hull(roof,0.03);
+  for(let x=-w/2+1.5;x<w/2;x+=2.5){const v=mesh(g,new THREE.BoxGeometry(0.4,0.2,0.4),M('#55595a'),x,wh+0.95,0);ink(v);}
+  fadeable(g);}
+houses.forEach(h=>h.s==='wood'?house({...h,s:3}):h.s==='stone'?house({...h,s:2}):h.s==='hall'?hall(h):cityBlock(h));
 // Sahat kula i kapija
-if(!TR){const g=new THREE.Group();g.position.set(10,0,12);scene.add(g);const st=M('#cbbd98'),cp=M('#3f6b5c');
+if(KM){const g=new THREE.Group();g.position.set(10,0,12);scene.add(g);const st=M('#cbbd98'),cp=M('#3f6b5c');
  mesh(g,rbox(2,3.2,2,0.08),st,0,1.6,0);mesh(g,rbox(2.15,0.18,2.15,0.05),M('#b3a683'),0,3.25,0);
  mesh(g,rbox(1.4,1.1,1.4,0.06),st,0,3.9,0);
  for(const[nx,nz]of[[1,0],[-1,0],[0,1],[0,-1]]){const cg=new THREE.Group();cg.position.set(nx*0.71,3.9,nz*0.71);cg.rotation.y=Math.atan2(nx,nz);g.add(cg);
@@ -935,9 +1158,9 @@ for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(at(x,z)===T.C){
   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const t=at(x+a,z+b);if(t===T.C||(t===T.H&&x+a>=9&&x+a<=10&&z+b>=11))mesh(g,rbox(a?0.5:0.56,1.35,b?0.5:0.56,0.05),wallM,a*0.25,0.675,b*0.25);});
   if((x+z)%2===0)mesh(g,rbox(0.32,0.28,0.32,0.05),wallTop,0,1.58,0);
 }
-if(!TR){mesh(scene,rbox(2.3,0.7,0.8,0.06),wallM,12,2.8,12.5);mesh(scene,rbox(2.4,0.14,0.9,0.04),wallTop,12,3.2,12.5);}
+if(KM){mesh(scene,rbox(2.3,0.7,0.8,0.06),wallM,12,2.8,12.5);mesh(scene,rbox(2.4,0.14,0.9,0.04),wallTop,12,3.2,12.5);}
 // ruševine na proboju
-for(let k=0;k<(TR?0:7);k++){const r=mesh(scene,rbox(0.2+R()*0.25,0.12+R()*0.15,0.2+R()*0.2),wallM,19.1+R()*1.3,0.08,5.8+R()*2.4);r.rotation.set(R(),R()*3,R());}
+for(let k=0;k<(KM?7:0);k++){const r=mesh(scene,rbox(0.2+R()*0.25,0.12+R()*0.15,0.2+R()*0.2),wallM,19.1+R()*1.3,0.08,5.8+R()*2.4);r.rotation.set(R(),R()*3,R());}
 await stage(58,'world');
 // drveće, žbunje
 const trunkG=cyl(0.06,0.1,0.55,10),coneG=[new THREE.ConeGeometry(0.58,0.85,14),new THREE.ConeGeometry(0.46,0.72,14),new THREE.ConeGeometry(0.32,0.6,14)];
@@ -946,7 +1169,7 @@ const PINE=['#2e5732','#355e35','#29502f','#3a6438'],LEAF=['#577f35','#4e7530','
 treeT.forEach(([x,z])=>{
   const g=new THREE.Group();g.position.set(x+.5+(R()-.5)*.3,0,z+.5+(R()-.5)*.3);const s=(0.85+R()*0.45)*1.45;g.scale.set(s,s*(0.9+R()*0.3),s);g.rotation.y=R()*6;scene.add(g);
   mesh(g,trunkG,'#5a3d25',0,0.27,0);
-  if(x<26&&z>8&&R()<.5){const c=LEAF[(x+z)%3];mesh(g,leafG,c,0,0.95,0).scale.set(1.1,0.9,1.1);mesh(g,leafG,c,0.25,1.25,0.1).scale.setScalar(0.75);mesh(g,leafG,LEAF[(x+z+1)%3],-0.22,1.2,-0.1).scale.setScalar(0.7);}
+  if(KM||TR?x<26&&z>8&&R()<.5:R()<.75){const c=LEAF[(x+z)%3];mesh(g,leafG,c,0,0.95,0).scale.set(1.1,0.9,1.1);mesh(g,leafG,c,0.25,1.25,0.1).scale.setScalar(0.75);mesh(g,leafG,LEAF[(x+z+1)%3],-0.22,1.2,-0.1).scale.setScalar(0.7);}
   else{const c=PINE[(x*3+z)%4];mesh(g,coneG[0],c,0,0.8,0);mesh(g,coneG[1],c,0,1.2,0);mesh(g,coneG[2],c,0,1.55,0);}
   fadeable(g);
 });
@@ -973,13 +1196,15 @@ for(let z=0;z<H;z++)for(let x=0;x<W;x++){
   }
 }
 // kamion
-if(!TR){const g=new THREE.Group();g.position.set(6.5,0,11.5);g.scale.setScalar(1.35);scene.add(g);
+function makeTruck(x,z,ry,open){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(1.35);scene.add(g);
  mesh(g,rbox(2.6,0.25,0.95),'#2b2e26',0,0.42,0);
  mesh(g,rbox(0.75,0.65,0.95),'#4f5845',1.0,0.85,0);mesh(g,rbox(0.06,0.32,0.8),'#2a3540',1.38,0.98,0);
  mesh(g,rbox(1.75,0.25,0.95),'#4f5845',-0.38,0.65,0);
- const cv=mesh(g,cyl(0.5,0.5,1.75,12,false,0,Math.PI),'#6a6a4c',-0.38,0.78,0);cv.rotation.z=Math.PI/2;cv.rotation.y=Math.PI/2;cv.scale.set(0.95,1,1);
+ if(open){for(const sd of[-0.45,0.45])mesh(g,rbox(1.75,0.3,0.06,0.02),'#5a5038',-0.38,0.92,sd);mesh(g,rbox(0.06,0.3,0.95,0.02),'#5a5038',-1.24,0.92,0);}
+ else{const cv=mesh(g,cyl(0.5,0.5,1.75,12,false,0,Math.PI),'#6a6a4c',-0.38,0.78,0);cv.rotation.z=Math.PI/2;cv.rotation.y=Math.PI/2;cv.scale.set(0.95,1,1);}
  for(const[a,b]of[[0.95,.46],[0.95,-.46],[-0.85,.46],[-0.85,-.46]]){const w=mesh(g,cyl(0.22,0.22,0.16,12),'#1a1a1a',a,0.22,b);w.rotation.x=Math.PI/2;}
- fadeable(g);}
+ fadeable(g);return g;}
+if(KM)makeTruck(6.5,11.5,0);
 // toranj
 const tower=new THREE.Group();tower.position.set(TW.x,0,TW.z);scene.add(tower);
 {const steel=M('#3d4245'),red=M('#b8352a'),wh=M('#e6e0d0'),TH=7.6;
@@ -997,13 +1222,14 @@ const tower=new THREE.Group();tower.position.set(TW.x,0,TW.z);scene.add(tower);
 const beacon=new THREE.Mesh(sph(0.09,10,8),new THREE.MeshBasicMaterial({color:0xff2a1a}));beacon.material.toneMapped=true;beacon.position.set(0,7.6+1.65,0);tower.add(beacon);
 const beaconL=new THREE.PointLight(0xff3020,6,6,2);beaconL.position.copy(beacon.position);tower.add(beaconL);
 fadeable(tower);
-if(TR){tower.visible=false;beaconL.intensity=0;fadeables.splice(fadeables.indexOf(tower),1);}
+if(!KM){tower.visible=false;beaconL.intensity=0;fadeables.splice(fadeables.indexOf(tower),1);}
 // šlepovi na Dunavu
-const boat=new THREE.Group();boat.position.set(TR?4.3:28,0.06,TR?3.6:0.9);scene.add(boat);
-for(const[g0,L]of(TR?[[boat,1.7]]:[[boat,4.2],[null,3.4]])){const g=g0||new THREE.Group();if(!g0){g.position.set(9,0.06,0.8);scene.add(g);}
+const boat=new THREE.Group();scene.add(boat);
+const BOATS=TR?[[4.3,3.6,1.7,0]]:KM||SK?[[28,0.9,4.2,0],[9,0.8,3.4,0]]:ST?[[BOATP.x,BOATP.z,1.8,Math.PI/2],[1.4,4,4.2,Math.PI/2]]:[];if(!BOATS.length)boat.visible=false;
+for(const[bx,bz,L,ry]of BOATS){const g=bx===BOATS[0][0]&&bz===BOATS[0][1]?boat:new THREE.Group();if(g!==boat)scene.add(g);g.position.set(bx,0.06,bz);g.rotation.y=ry;
   mesh(g,rbox(L,0.42,1.0,0.12),'#3a332c',0,0.1,0);mesh(g,rbox(L-0.3,0.08,0.8,0.03),'#5a4a36',0,0.33,0);mesh(g,rbox(0.9,0.55,0.7,0.06),'#6e5a44',L/2-0.7,0.6,0);mesh(g,cyl(0.06,0.06,0.5,10),'#2a2a2a',L/2-0.5,1.05,0);}
 // tramvaj
-if(!TR){const g=new THREE.Group();g.position.set(27.5,0,18.5);g.scale.set(1.45,1.55,1.4);scene.add(g);
+if(KM){const g=new THREE.Group();g.position.set(27.5,0,18.5);g.scale.set(1.45,1.55,1.4);scene.add(g);
  mesh(g,rbox(3.0,0.6,0.95,0.1),'#a3302a',0,0.5,0);mesh(g,rbox(2.94,0.55,0.9,0.08),'#e8dcc0',0,1.06,0);
  for(const sd of[-1,1])for(let k=0;k<5;k++)mesh(g,rbox(0.42,0.32,0.02,0.01),'#2a3540',-1.1+k*0.55,1.1,sd*0.455,false);
  mesh(g,rbox(2.86,0.12,0.84,0.05),'#6d6a62',0,1.39,0);mesh(g,rbox(0.08,0.5,0.08,0.02),'#2a2a2a',0,1.7,0).rotation.z=0.5;
@@ -1020,7 +1246,7 @@ const car=new THREE.Group();car.position.set(CARP.x,0,CARP.z);scene.add(car);
    mesh(car,rbox(0.12,0.04,0.86,0.02),'#2a2a2a',sd*0.52,0.27,0,false);}
  const sp=mesh(car,cyl(0.21,0.21,0.12,20),'#141414',0,0.55,1.1);sp.rotation.x=Math.PI/2;
  mesh(car,rbox(0.98,0.06,0.07,0.02),ch,0,0.32,-1.08,false);mesh(car,rbox(0.98,0.06,0.07,0.02),ch,0,0.32,1.06,false);}
-car.scale.set(1.25,1.1,1.6);if(TR){car.position.set(46,0,19.5);car.visible=false;}
+car.scale.set(1.25,1.1,1.6);if(TR){car.position.set(46,0,19.5);car.visible=false;}else if(AT){car.position.set(47,0,OPARK.z);car.visible=false;}else if(!KM)car.visible=false;
 let carGo=-1;
 // oglasni stubovi
 const posterTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');const C=['#c9a24a','#b33a2e','#e8dcc0','#3f6b5c','#d6b8a0','#2f4a6b'];
@@ -1029,17 +1255,17 @@ const posterTex=(()=>{const c=document.createElement('canvas');c.width=256;c.hei
 LITFAS.forEach(([x,z])=>{const g=new THREE.Group();g.position.set(x+.5,0,z+.5);g.scale.setScalar(1.45);scene.add(g);mesh(g,cyl(0.3,0.32,0.15,20),'#2d3a30',0,0.07,0);
   mesh(g,cyl(0.28,0.28,1.4,24),new THREE.MeshToonMaterial({map:posterTex,gradientMap:grad}),0,0.85,0);mesh(g,cyl(0.33,0.3,0.1,20),'#2d3a30',0,1.6,0);mesh(g,sph(0.2,16,10,0,Math.PI*2,0,Math.PI/2),'#2d3a30',0,1.65,0);});
 // stubovi tramvajske mreže i lampe
-const poles=[];for(let x=24;x<=42;x+=4){if(at(x,17)!==T.V)continue;const g=new THREE.Group();g.position.set(x+.5,0,17.6);g.scale.setScalar(1.5);scene.add(g);mesh(g,cyl(0.05,0.06,2.5,8),'#2b2d2a',0,1.25,0);mesh(g,rbox(0.05,0.05,1.0,0.01),'#2b2d2a',0,2.4,0.5);poles.push(new THREE.Vector3(x+.5,3.57,18.35));}
+const poles=[];if(KM)for(let x=24;x<=42;x+=4){if(at(x,17)!==T.V)continue;const g=new THREE.Group();g.position.set(x+.5,0,17.6);g.scale.setScalar(1.5);scene.add(g);mesh(g,cyl(0.05,0.06,2.5,8),'#2b2d2a',0,1.25,0);mesh(g,rbox(0.05,0.05,1.0,0.01),'#2b2d2a',0,2.4,0.5);poles.push(new THREE.Vector3(x+.5,3.57,18.35));}
 for(let i=0;i<poles.length-1;i++){const a=poles[i],b=poles[i+1];scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:0x222222})));}
 const lamps=[];
-for(const[x,z]of(TR?[]:[[10.6,13.6],[13.4,13.6],[19.6,24.4],[22.4,27.4],[24.5,17.4],[30.6,10.5],[33.4,24.4]])){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(1.45);scene.add(g);mesh(g,cyl(0.04,0.05,1.9,8),'#2a2a2a',0,0.95,0);mesh(g,cyl(0.12,0.16,0.14,10),'#2a2a2a',0,1.95,0);
+for(const[x,z,lt]of LAMPS){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(1.45);scene.add(g);mesh(g,cyl(0.04,0.05,1.9,8),'#2a2a2a',0,0.95,0);mesh(g,cyl(0.12,0.16,0.14,10),'#2a2a2a',0,1.95,0);
   const b=new THREE.Mesh(sph(0.08,10,8),GLOW(0xffd690,5));b.position.y=1.85;g.add(b);
   const pool=new THREE.Mesh(new THREE.CircleGeometry(1.6,28),new THREE.MeshBasicMaterial({color:new THREE.Color(0xffb560).multiplyScalar(0.55),transparent:true,opacity:.32,blending:THREE.AdditiveBlending,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.y=0.05;pool.userData.noMerge=true;g.add(pool);
-  if(lamps.length<3&&[10.6,22.4,30.6].includes(x)){const l=new THREE.PointLight(0xffb560,9,7,1.6);l.position.y=1.8;g.add(l);lamps.push(l);}}
+  if(lamps.length<3&&lt){const l=new THREE.PointLight(0xffb560,9,7,1.6);l.position.y=1.8;g.add(l);lamps.push(l);}}
 const flashL=new THREE.PointLight(0xff9a40,0,14,1.6),FIRE=new THREE.PointLight(0xff7a30,0,8,1.6);flashL.position.set(0,-20,0);FIRE.position.set(0,-20,0);scene.add(flashL,FIRE);
 // prsten za izvlačenje
 const extract=new THREE.Mesh(new THREE.RingGeometry(1.1,1.35,40),new THREE.MeshBasicMaterial({color:new THREE.Color(0x8fe36a).multiplyScalar(2.5),transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide}));
-extract.rotation.x=-Math.PI/2;extract.position.set(TR?42.8:CARP.x,0.1,TR?19.5:CARP.z);extract.scale.setScalar(1.9);extract.visible=false;scene.add(extract);
+extract.rotation.x=-Math.PI/2;extract.position.set(TR?42.8:EXTP.x,0.1,TR?19.5:EXTP.z);extract.scale.setScalar(1.9);extract.visible=false;scene.add(extract);
 // kursor polja
 const tileCur=new THREE.Mesh(new THREE.RingGeometry(0.38,0.46,4,1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false}));
 tileCur.rotation.set(-Math.PI/2,0,Math.PI/4);tileCur.position.y=0.05;scene.add(tileCur);
@@ -1081,13 +1307,13 @@ const spot=new THREE.SpotLight(0xfff0cc,90,18,0.19,0.45,1.2);spot.position.copy(
 const beamG=new THREE.ConeGeometry(1.05,1,24,1,true);beamG.translate(0,-0.5,0);
 const beam=new THREE.Mesh(beamG,new THREE.MeshBasicMaterial({color:new THREE.Color(1,0.95,0.8),transparent:true,opacity:0.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beam.position.copy(SLP);beam.renderOrder=3;scene.add(beam);
 const spotDisc=new THREE.Mesh(new THREE.CircleGeometry(1.25,32),new THREE.MeshBasicMaterial({color:new THREE.Color(1,0.9,0.7),transparent:true,opacity:0.22,blending:THREE.AdditiveBlending,depthWrite:false}));spotDisc.rotation.x=-Math.PI/2;spotDisc.renderOrder=3;scene.add(spotDisc);
-const SL={a:0.3,dir:1,alive:true,track:null,expose:0,p:new V2(14.5,18)};
-if(TR){SL.alive=false;wt.visible=false;beam.visible=spotDisc.visible=false;spot.intensity=0;fadeables.splice(fadeables.indexOf(wt),1);}
+const SL={a:SLR[0],dir:1,alive:true,track:null,expose:0,p:new V2(WTP.x+Math.sin(SLR[0])*SLR[2],WTP.z+Math.cos(SLR[0])*SLR[2])};
+if(!HASSL){SL.alive=false;wt.visible=false;beam.visible=spotDisc.visible=false;spot.intensity=0;fadeables.splice(fadeables.indexOf(wt),1);}
 function updSearch(dt){
   if(!SL.alive)return;
   let tx,tz;
   if(SL.track&&alarmT>0&&!SL.track.dead){tx=SL.track.pos.x;tz=SL.track.pos.y;}
-  else{SL.track=null;SL.a+=SL.dir*0.22*dt;if(SL.a>1.7)SL.dir=-1;if(SL.a<-0.7)SL.dir=1;tx=WTP.x+Math.sin(SL.a)*7;tz=WTP.z+Math.cos(SL.a)*7;}
+  else{SL.track=null;SL.a+=SL.dir*0.22*dt;if(SL.a>SLR[1])SL.dir=-1;if(SL.a<SLR[0])SL.dir=1;tx=WTP.x+Math.sin(SL.a)*SLR[2];tz=WTP.z+Math.cos(SL.a)*SLR[2];}
   SL.p.x=lerp(SL.p.x,tx,1-Math.exp(-dt*(SL.track?3:6)));SL.p.y=lerp(SL.p.y,tz,1-Math.exp(-dt*(SL.track?3:6)));
   let hit=null;for(const u of units){if(u.dead)continue;if(u.pos.distanceTo(SL.p)<1.05&&!(tileOf(u.pos)===T.B&&u.crouching)){hit=u;break;}}
   if(hit&&!SL.track){SL.expose+=dt;if(SL.expose>1.1){SL.track=hit;SL.expose=0;toast('Reflektor vas je otkrio!','bad');raiseAlarm(hit.pos.x,hit.pos.y);}}
@@ -1104,9 +1330,49 @@ function drawSearch(){
 function killSearch(){SL.alive=false;spot.intensity=0;beam.visible=spotDisc.visible=false;lampGlass.material=M('#2a2a2a');wt.rotation.z=0.35;wt.position.y=-0.25;toast('Reflektor je uništen.','good');}
 // svici
 const FF=28,ffP=new Float32Array(FF*3),ffB=[];
-for(let i=0;i<FF;i++){const t=treeT[Math.floor(R()*treeT.length)];ffB.push({x:t[0]+R(),z:t[1]+R(),y:0.4+R()*1.3,ph:R()*6.3});}
+for(let i=0;i<FF;i++){const t=treeT.length?treeT[Math.floor(R()*treeT.length)]:[R()*W,R()*H];ffB.push({x:t[0]+R(),z:t[1]+R(),y:0.4+R()*1.3,ph:R()*6.3});}
 const ffG=new THREE.BufferGeometry();ffG.setAttribute('position',new THREE.BufferAttribute(ffP,3));
 const ffly=new THREE.Points(ffG,new THREE.PointsMaterial({color:new THREE.Color(0.85,1,0.4).multiplyScalar(2.2),size:2.5,sizeAttenuation:false,transparent:true,opacity:.85,depthWrite:false}));ffly.frustumCulled=false;scene.add(ffly);
+
+/* ================= OBJEKTI NOVIH MISIJA ================= */
+function crateMesh(){const c=new THREE.Group();mesh(c,rbox(0.6,0.34,0.42,0.03),'#7a5a32',0,0,0);mesh(c,new THREE.BoxGeometry(0.62,0.05,0.44),M('#4f3a20'),0,0.06,0,false);mesh(c,new THREE.BoxGeometry(0.62,0.05,0.44),M('#4f3a20'),0,-0.08,0,false);
+  mesh(c,new THREE.BoxGeometry(0.22,0.1,0.01),M('#e8e0c8'),0,0,0.215,false);return c;}
+let truckG=null,switchG=null,loaded=0;const ammoG=[];
+if(SK){truckG=makeTruck(TRUCKP.x,TRUCKP.z,-Math.PI/2,true);
+  LOOT.forEach(p=>{const g=new THREE.Group();g.position.set(p.x+.5,0,p.z+.5);g.userData.noMerge=true;scene.add(g);p.g=g;p.left=2;p.m=[];
+    mesh(g,new THREE.BoxGeometry(0.9,0.08,0.8),M('#5e4528'),0,0.04,0);
+    for(let i=0;i<2;i++){const c=crateMesh();c.position.set(i?0.05:-0.04,0.25+i*0.35,i?-0.05:0.04);c.rotation.y=i?0.3:-0.15;g.add(c);p.m.push(c);}});}
+if(ST){
+  const stTex=(t)=>{const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='#f0ead8';x.font='700 40px Oswald, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,34);const q=new THREE.CanvasTexture(c);q.colorSpace=THREE.SRGBColorSpace;return q;};
+  const munT=stTex('MUNITION');
+  WAGONS.forEach(w=>{const L=w.x1-w.x0+1,g=new THREE.Group();g.position.set(w.x0+L/2,0,w.z+.5);scene.add(g);
+    const col={box:'#6a4a34',ammo:'#59603e',flat:'#4a4038',loco:'#22262a'}[w.k];
+    for(const xx of[-L/2+0.6,L/2-0.6])for(const sd of[-0.32,0.32]){const wl=mesh(g,cyl(0.17,0.17,0.08,14),'#1a1a1a',xx,0.17,sd);wl.rotation.x=Math.PI/2;}
+    mesh(g,rbox(L-0.15,0.14,0.9,0.03),'#2a2a2a',0,0.33,0);
+    if(w.k==='loco'){const b=mesh(g,cyl(0.4,0.4,L-1.2,18),col,-0.45,0.86,0);b.rotation.z=Math.PI/2;ink(b,30);
+      ink(mesh(g,rbox(1.0,1.2,0.92,0.05),col,L/2-0.6,1.0,0));mesh(g,rbox(1.15,0.08,1.02,0.02),'#151515',L/2-0.6,1.64,0);
+      mesh(g,rbox(0.5,0.36,0.04,0.02),'#2a3540',L/2-0.6,1.2,0.47,false);mesh(g,rbox(0.5,0.36,0.04,0.02),'#2a3540',L/2-0.6,1.2,-0.47,false);
+      mesh(g,cyl(0.12,0.16,0.5,10),'#151515',-L/2+0.55,1.45,0);mesh(g,sph(0.2,14,10),col,-0.2,1.3,0);
+      for(const xx of[-0.7,0,0.7])for(const sd of[-0.42,0.42]){const wl=mesh(g,cyl(0.3,0.3,0.06,18),'#a8302a',xx-0.3,0.32,sd);wl.rotation.x=Math.PI/2;}
+      mesh(g,sph(0.1,12,8),GLOW(0xfff0c0,4),-L/2+0.1,0.95,0,false);
+      chimneys.push(new THREE.Vector3(g.position.x-L/2+0.55,1.75,g.position.z),new THREE.Vector3(g.position.x-L/2+0.55,1.75,g.position.z));}
+    else if(w.k==='flat'){mesh(g,rbox(L-0.4,0.5,0.8,0.08),'#556b2f',0,0.65,0);for(let k=0;k<3;k++)mesh(g,rbox(0.06,0.52,0.84,0.02),'#3a3a2a',-L/2+0.8+k*(L-1.6)/2,0.66,0,false);}
+    else{const bd=mesh(g,rbox(L-0.2,1.05,0.88,0.05),col,0,0.92,0);ink(bd);
+      mesh(g,rbox(L-0.08,0.1,0.98,0.04),'#2e2e2e',0,1.48,0);
+      for(const sd of[-1,1]){mesh(g,rbox(0.75,0.85,0.03,0.01),w.k==='ammo'?'#474d30':'#4a3424',0,0.9,sd*0.445,false);
+        for(let k=-2;k<=2;k++)if(k)mesh(g,new THREE.BoxGeometry(0.03,0.95,0.02),M('#2a2a22'),k*(L-0.5)/5,0.92,sd*0.448,false);
+        if(w.k==='ammo'){const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.32),new THREE.MeshBasicMaterial({map:munT,transparent:true}));pl.position.set(0,1.18,sd*0.47);pl.rotation.y=sd>0?0:Math.PI;g.add(pl);
+          const dm=mesh(g,new THREE.BoxGeometry(0.24,0.24,0.01),M('#d8b42a'),-L/2+0.55,0.95,sd*0.46,false);dm.rotation.z=Math.PI/4;}}}
+    fadeable(g);if(w.k==='ammo')ammoG.push(g);});
+  switchG=new THREE.Group();switchG.position.set(6.5,0,9.5);switchG.userData.noMerge=true;scene.add(switchG);
+  ink(mesh(switchG,rbox(0.5,0.55,0.4,0.04),'#556070',0,0.28,0));const lv=mesh(switchG,rbox(0.06,0.75,0.06,0.02),'#2a2a2a',0.12,0.7,0);lv.rotation.z=0.45;
+  const dsk=mesh(switchG,cyl(0.2,0.2,0.04,18),'#c23a2a',0,1.0,0);dsk.rotation.x=Math.PI/2;mesh(switchG,cyl(0.08,0.08,0.05,14),'#f0ead8',0,1.0,0.01,false).rotation.x=Math.PI/2;
+  const wtw=new THREE.Group();wtw.position.set(41,0,4);scene.add(wtw);
+  for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]])mesh(wtw,rbox(0.12,2.6,0.12,0.03),'#4a4038',a*0.65,1.3,b*0.65);
+  ink(mesh(wtw,cyl(0.95,0.95,1.2,20),'#7a5a44',0,3.2,0),40);ink(mesh(wtw,new THREE.ConeGeometry(1.05,0.5,20),M('#3e4244'),0,4.05,0),40);
+  mesh(wtw,cyl(0.08,0.08,1.6,8),'#2a2a2a',0.9,2.2,0).rotation.z=0.7;fadeable(wtw);
+  for(const x of[12.5,24.5]){const c=new THREE.Group();c.position.set(x,0,16.3);scene.add(c);for(const xx of[-3,0,3])mesh(c,cyl(0.06,0.07,2.2,8),'#2b2d2a',xx,1.1,0);mesh(c,rbox(7.2,0.08,1.4,0.03),'#5b6066',0,2.25,0.3);}}
+if(AT){mesh(scene,cyl(0.38,0.38,0.04,20),'#2a2622',EXTP.x,0.03,EXTP.z);mesh(scene,cyl(0.3,0.3,0.05,20),'#3a3530',EXTP.x,0.035,EXTP.z,false);}
 
 /* ================= OPTIMIZACIJA: spajanje statične geometrije ================= */
 function subGeo(g,start,count,col){const out=new THREE.BufferGeometry();if(!g.attributes.normal)g.computeVertexNormals();
@@ -1245,6 +1511,7 @@ class Char{
     if(this.aim>0){P.arms[0].rotation.x=-1.45;P.arms[1].rotation.x=-1.3;P.arms[0].rotation.z=-0.35;}
     if(this.bino>0){P.arms.forEach((a,i)=>{a.rotation.x=-2.5;a.rotation.z=(i?0.55:-0.55);});P.head.rotation.x=-0.1;}else P.head.rotation.x=0;
     if(this.radioT>0){P.arms[1].rotation.x=-2.2;P.arms[1].rotation.z=0.7;}
+    if(this.crate){P.arms.forEach((a,i)=>{a.rotation.x=-2.75;a.rotation.z=i?-0.2:0.2;});}
     if(!moving&&!this.dead)P.head.rotation.y=Math.sin(time*0.7+this.phase)*0.12;
     this.blink=(this.blink??Math.random()*3)-dt;if(this.blink<-0.12)this.blink=2+Math.random()*3.5;const sy=this.blink<0?0.12:1.15;P.eyes.forEach(e=>e.scale.y=sy);
   }
@@ -1255,11 +1522,11 @@ class Char{
   place(){const y=tileOf(this.pos)===T.D?0.22:0;this.gy=lerp(this.gy??y,y,0.2);this.g.position.set(this.pos.x,this.gy,this.pos.y);this.g.rotation.set(0,this.face,this.lean||0);}
 }
 class Unit extends Char{
-  constructor(kind,name,role,color,x,z){super(kind);Object.assign(this,{name,role,color,hp:3,run:false,action:null,carry:null,repath:0,noiseT:0,stoneCD:0,charges:kind==='mina'?(TR?2:3):0,ammo:kind==='soko'?(TR?4:6):0,radios:kind==='soko'?(TR?2:3):0,scoutCD:0,aim:0,aimT:null,bino:0,radioT:0});
+  constructor(kind,name,role,color,x,z){super(kind);Object.assign(this,{name,role,color,hp:3,run:false,action:null,carry:null,repath:0,noiseT:0,stoneCD:0,charges:kind==='mina'?(TR||SK||AT?2:3):0,ammo:kind==='soko'?(TR?4:6):0,radios:kind==='soko'?(TR?2:3):0,scoutCD:0,aim:0,aimT:null,bino:0,radioT:0});
     this.pos.set(x+.5,z+.5);this.face=Math.PI;
     this.plan=null;this.sync=null;this.vis=new PlanVis(color);
     this.ring=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.04,6,32),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(1.6)}));this.ring.rotation.x=Math.PI/2;scene.add(this.ring);}
-  status(){if(this.dead)return'pao';if(this.inCar)return'u autu';if(this.sync)return this.sync.ready?'spreman ✓':'zauzima položaj';if(this.plan)return'plan: '+cmdLabel(this.plan);if(this.plant>0)return'postavlja punjenje';if(this.aim>0)return'nišani';if(this.bino>0)return'osmatra';if(this.carry)return'nosi telo';if(this.run&&this.path.length)return'trči';if(this.crouching)return'čuči';return'';}
+  status(){if(this.dead)return'pao';if(this.crate)return'nosi sanduk';if(this.inCar)return'u autu';if(this.sync)return this.sync.ready?'spreman ✓':'zauzima položaj';if(this.plan)return'plan: '+cmdLabel(this.plan);if(this.plant>0)return'postavlja punjenje';if(this.aim>0)return'nišani';if(this.bino>0)return'osmatra';if(this.carry)return'nosi telo';if(this.run&&this.path.length)return'trči';if(this.crouching)return'čuči';return'';}
   update(dt){
     if(this.inCar){this.pos.set(CARV.x,CARV.z);this.ring.visible=false;this.moveSpeed=0;return;}
     this.ring.visible=units[sel]===this&&!this.dead;this.ring.position.set(this.pos.x,0.05,this.pos.y);this.ring.scale.setScalar(1+Math.sin(time*5)*0.05);
@@ -1279,16 +1546,19 @@ class Unit extends Char{
         else if(this.pos.distanceTo(b.pos)<(b.inCar?1.4:0.95)){this.path=[];this.carry=b;b.carried=true;if(b.inCar){b.inCar=false;b.resetPose();if(b.driver){done('o4');toast('Vozač je izvučen iz auta.','good');}}this.crouchT=0;this.run=false;this.action=null;hud();}
         else if(!this.path.length&&!this.goTo(b.pos.x,b.pos.y))this.action=null;}
       else if(A.type==='plant'&&!this.path.length){this.plant=1.3;this.action=null;hud();}
+      else if(A.type==='take'){const p=A.pile;if(p.left<=0||this.crate)this.action=null;else if(Math.hypot(this.pos.x-p.x-.5,this.pos.y-p.z-.5)<1.6){this.path=[];takeCrate(this,p);this.action=null;}else if(!this.path.length&&!this.goTo(p.x+.5,p.z+.5))this.action=null;}
+      else if(A.type==='load'){if(!this.crate)this.action=null;else if(Math.hypot(this.pos.x-TRUCKP.x,this.pos.y-TRUCKP.z)<2.3){this.path=[];loadCrate(this);this.action=null;}else if(!this.path.length&&!this.goTo(TRUCKP.x,TRUCKP.z))this.action=null;}
       else if(A.type==='drive'){const d=Math.hypot(this.pos.x-CARV.x,this.pos.y-CARV.z);
         if(d<1.8){this.path=[];this.action=null;const drv=enemies.find(e=>e.driver);
           if(drv&&drv.inCar)toast(drv.dead?'Prvo izvucite telo vozača iz auta (Vuk, B).':'Za volanom je još vozač.');
           else if(CARV.state!=='blocked')toast('Auto mora da stoji.');else enterCar(this);}
         else if(!this.path.length&&!this.goTo(CARV.x,CARV.z))this.action=null;}
     }
-    const fast=this.kind==='lisac';if(this.plant<=0&&this.aim<=0)this.stepMove(dt,this.carry?1.5:this.crouching?(fast?1.6:1.35):this.run?(fast?4.8:4.3):(fast?2.8:2.5));
+    const fast=this.kind==='lisac';if(this.plant<=0&&this.aim<=0)this.stepMove(dt,this.carry||this.crate?1.5:this.crouching?(fast?1.6:1.35):this.run?(fast?4.8:4.3):(fast?2.8:2.5));
     if(!this.path.length)this.run=false;
     if(this.run&&this.moveSpeed>0){this.noiseT-=dt;if(this.noiseT<=0){this.noiseT=0.45;makeNoise(this.pos.x,this.pos.y,this.kind==='lisac'?2:3.2,true);}}
     this.animate(dt);this.place();
+    if(this.crate){this.crate.position.set(this.pos.x+Math.sin(this.face)*0.12,1.42+this.P.hips.position.y-HIP,this.pos.y+Math.cos(this.face)*0.12);this.crate.rotation.y=this.face;}
     if(this.carry){const b=this.carry;b.pos.copy(this.pos);b.face=this.face;const dx=-Math.cos(this.face),dz=Math.sin(this.face);
       b.g.rotation.set(0,this.face,Math.PI/2);b.g.position.set(this.pos.x-dx*0.55,0.62+this.P.hips.position.y,this.pos.y-dz*0.55);}
   }
@@ -1317,14 +1587,14 @@ class Enemy extends Char{
     if(this.route)this.face=Math.atan2(this.route[1].x-this.pos.x,this.route[1].y-this.pos.y);this.homeFace=this.face;
     this.scan=o.scan||null;this.scanI=0;this.scanT=2+Math.random()*2;this.state=this.route?'patrol':'guard';
     this.meter=0;this.lastSeen=new V2();this.wait=0.3+Math.random();this.look=0;this.shootCD=0.6;this.lost=0;this.carried=false;this.found=false;
-    this.driver=!!o.driver;this.inCar=!!o.driver;
+    this.driver=!!o.driver;this.inCar=!!o.driver;this.target=!!o.target;this.hidden=!!o.hidden;if(this.hidden)this.g.visible=false;
     this.rayD=new Float32Array(RAYS+1);
     const mk=(op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RAYS+2)*3),3));const idx=[];for(let i=1;i<=RAYS;i++)idx.push(0,i+1,i);g.setIndex(idx);
       const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x9be36b,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.frustumCulled=false;m.renderOrder=2;scene.add(m);return m;};
     this.coneF=mk(0.16);this.coneN=mk(0.3);
     this.marker=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.q,depthTest:false,transparent:true}));this.marker.scale.set(0.55,0.55,1);this.marker.renderOrder=10;scene.add(this.marker);}
   calm(){return this.state==='patrol'||this.state==='guard'||this.state==='return';}
-  kill(dir){if(this.driver&&TR)done('o3');this.dead=true;this.fallDir=dir;this.fall=0;this.path=[];this.state='dead';this.coneF.visible=this.coneN.visible=this.marker.visible=false;}
+  kill(dir){if(this.dead)return;if(this.driver&&TR)done('o3');this.dead=true;this.fallDir=dir;this.fall=0;this.path=[];this.leaveTo=null;this.state='dead';this.coneF.visible=this.coneN.visible=this.marker.visible=false;if(this.target)targetDown();}
   investigate(x,z){this.lookMax=0;this.state='investigate';this.goTo(x,z);this.look=0;this.lost=0;}
   search(x,z){this.state='search';this.lastSeen.set(x,z);this.goTo(x,z);this.look=0;}
   returnHome(){this.state='return';const t=this.route?this.route[this.wi]:this.home;this.goTo(t.x,t.y);}
@@ -1335,9 +1605,10 @@ class Enemy extends Char{
     if(d<0)return 0;const bush=tileOf(u.pos)===T.B;
     if(bush&&u.crouching&&d>1.4)return 0;
     let r;if(d<=NEAR)r=2.4;else{if(u.crouching)return 0;r=0.9*(1-0.45*(d-NEAR)/(far-NEAR));if(bush)r*=0.5;}
-    if(this.kind==='officer')r*=1.35;if(ah)r*=3;if(u.carry)r*=1.3;return r*(TR?1:0.65);
+    if(this.kind==='officer')r*=1.35;if(ah)r*=3;if(u.carry||u.crate)r*=1.3;return r*(TR?1:0.65);
   }
   update(dt){
+    if(this.hidden)return;
     if(this.inCar){
       if(this.carried)return;
       const C=CARV,h=C.heading;
@@ -1353,10 +1624,12 @@ class Enemy extends Char{
       this.seatPose();return;
     }
     if(this.dead){if(!this.carried)this.animDead(dt);return;}
+    if(this.leaveTo){if(!this.path.length&&this.pos.distanceTo(this.leaveTo)>0.4)this.goTo(this.leaveTo.x,this.leaveTo.y);this.state='return';
+      this.stepMove(dt,alarmT>0?3.6:1.7);if(this.pos.distanceTo(this.leaveTo)<0.45){const f=this.onLeave;this.leaveTo=null;this.path=[];if(f)f();}this.animate(dt);this.place();return;}
     let best=null,br=0;for(const u of units){if(u.dead)continue;const r=this.senseRate(u);if(r>br){br=r;best=u;}}
     const seeing=!!best;
     if(seeing){this.meter=Math.min(1,this.meter+br*dt);this.lastSeen.copy(best.pos);this.lost=0;}else if(this.state!=='alert')this.meter=Math.max(0,this.meter-0.22*dt);
-    if(this.state!=='alert')for(const b of enemies){if(!b.dead||b.found||b.carried||tileOf(b.pos)===T.B)continue;
+    if(this.state!=='alert')for(const b of enemies){if(!b.dead||b.hidden||b.found||b.carried||tileOf(b.pos)===T.B)continue;
       if(this.inCone(b.pos.x,b.pos.y,FAR)>=0){b.found=true;toast('Stražar je pronašao telo!','bad');raiseAlarm(b.pos.x,b.pos.y);this.search(b.pos.x,b.pos.y);break;}}
     if(seeing&&this.meter>=1&&this.state!=='alert')this.toAlert(best);
     const S=this.state;
@@ -1384,6 +1657,7 @@ class Enemy extends Char{
     if(Math.random()<ch)u.hurt();}
   visuals(){
     if(this.dead)return;
+    if(this.hidden){this.coneF.visible=this.coneN.visible=this.marker.visible=false;return;}
     if(this.inCar&&CARV.state==='wait'){this.coneF.visible=this.coneN.visible=this.marker.visible=false;return;}
     const ah=this.state==='alert'||this.state==='search',far=ah?FAR*1.15:FAR;
     const col=this.state==='alert'?0xff4636:this.state==='search'?0xff8a2a:(this.state==='suspicious'||this.state==='investigate')?0xffd34d:0x9be36b;
@@ -1409,9 +1683,9 @@ const TEX=(()=>{const mk=(ch,col)=>{const c=document.createElement('canvas');c.w
   return{q:mk('?','#ffd34d'),ex:mk('!','#ff4636'),ex2:mk('!','#ff9a3a')};})();
 
 function makeNoise(x,z,r,quiet){ring(x,z,r,quiet?'#d8d2b8':'#fff2c0',quiet?0.6:1);
-  for(const e of enemies){if(e.dead||e.inCar||e.state==='alert'||e.state==='search')continue;if(Math.hypot(e.pos.x-x,e.pos.y-z)<=r){e.investigate(x,z);e.meter=Math.max(e.meter,0.15);}}}
+  for(const e of enemies){if(e.dead||e.inCar||e.hidden||e.leaveTo||e.state==='alert'||e.state==='search')continue;if(Math.hypot(e.pos.x-x,e.pos.y-z)<=r){e.investigate(x,z);e.meter=Math.max(e.meter,0.15);}}}
 function raiseAlarm(x,z,r=18){const was=alarmT>0;alarmT=ALARM;if(!was){toast('UZBUNA!','bad');sfx.siren(true);}
-  for(const e of enemies){if(e.dead||e.inCar||e.state==='alert')continue;if(Math.hypot(e.pos.x-x,e.pos.y-z)<r)e.search(x,z);}}
+  for(const e of enemies){if(e.dead||e.inCar||e.hidden||e.leaveTo||e.state==='alert')continue;if(Math.hypot(e.pos.x-x,e.pos.y-z)<r)e.search(x,z);}}
 const charges=[];
 function placeCharge(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
   for(let i=0;i<3;i++){const s=mesh(g,cyl(0.05,0.05,0.32,8),'#b8322a',(i-1)*0.1,0.06,0);s.rotation.z=Math.PI/2;s.rotation.y=Math.PI/2;}
@@ -1421,25 +1695,34 @@ function placeCharge(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.
 function detonate(){if(!charges.length){toast('Nema postavljenih punjenja.');return;}
   sfx.click();charges.splice(0).forEach((c,i)=>after(0.25+i*0.2,()=>{scene.remove(c.g);explode(c.x,c.z);}));}
 function explode(x,z){
-  const tw=towerAlive&&Math.hypot(x-TW.x,z-TW.z)<3.4;blast(x,z,tw);
+  const tw=KM&&towerAlive&&Math.hypot(x-TW.x,z-TW.z)<3.4;blast(x,z,tw);
   for(const e of enemies)if(!e.dead&&Math.hypot(e.pos.x-x,e.pos.y-z)<2.6)e.kill(Math.random()<.5?1:-1);
   for(const u of units)if(!u.dead&&Math.hypot(u.pos.x-x,u.pos.y-z)<2.2){u.hurt();u.hurt();}
   if(tw)destroyTower();
   if(TR){if(!treeDown&&treeFall<0&&Math.hypot(x-TREE.x-.5,z-TREE.z-.5)<2.6)fellTree();if(CARV.state!=='wait'&&car.visible&&Math.hypot(x-CARV.x,z-CARV.z)<2.2)carWreck('Eksplozija je uništila automobil.');}
   if(SL.alive&&Math.hypot(x-WTP.x,z-WTP.z)<2.7)killSearch();
+  if(ST){if(!ammoDone&&Math.hypot(x-AMMO.x,z-AMMO.z)<2.8)blowAmmo();if(!switchDone&&Math.hypot(x-SWITCHP.x,z-SWITCHP.z)<2.4)blowSwitch();}
+  if(AT&&car.visible&&Math.hypot(x-car.position.x,z-car.position.z)<2.6)wreckOCar();
   if(TR)makeNoise(x,z,12);else raiseAlarm(x,z,40);
 }
 let towerFall=-1;
 function destroyTower(){towerAlive=false;towerFall=0;beaconL.intensity=0;beacon.visible=false;$('#o1').classList.add('done');extract.visible=true;
   toast('Radio-stanica je uništena! Svi do automobila na Terazijama!','good');
   for(let i=0;i<3;i++)after(0.4+i*0.35,()=>blast(TW.x-1+Math.random()*2,TW.z-1+Math.random()*2,false));
-  fireL=FIRE;fireL.intensity=14;fireL.position.set(TW.x,1,TW.z);}
-let fireL=null;
-function endGame(win,msg){if(over)return;over=true;sfx.siren(false);sfx.engine(false);if(win&&TR){done('o5');$('#nextM').classList.remove('hidden');}if(win&&!TR){carGo=0;units.forEach(u=>{u.g.visible=false;u.ring.visible=false;});extract.visible=false;}
+  fireL=FIRE;fireL.intensity=14;fireL.position.set(TW.x,1,TW.z);fireP=TW;}
+let fireL=null,fireP=TW;
+const NEXT={trening:'kalemegdan',kalemegdan:'skladiste',skladiste:'stanica',stanica:'atentat'};
+const WINT={kalemegdan:'Radio-stanica na Kalemegdanu je pala, a Lisac je odvezao odred niz beogradske ulice. Eliminisano stražara: {k}.',
+  skladiste:'Kamion pun pušaka izlazi iz Dorćola, a oružje već sutra stiže partizanima. Eliminisano stražara: {k}.',
+  stanica:'Municijski voz gori, skretnica je razneta, a odred je čamcem prešao Savu. Nijedan voz neće krenuti danima. Eliminisano stražara: {k}.',
+  atentat:'Oto Kranc više neće potpisivati naloge, a odred je nestao u beogradskoj kanalizaciji. Eliminisano neprijatelja: {k}.'};
+function endGame(win,msg){if(over)return;over=true;sfx.siren(false);sfx.engine(false);
+  if(win){const lis=document.querySelectorAll('#mission li');if(lis.length)lis[lis.length-1].classList.add('done');if(NEXT[MIS]){$('#nextM').textContent=tr('Sledeća misija: ')+mname(NEXT[MIS]);$('#nextM').classList.remove('hidden');}}
+  if(win&&!TR){carGo=0;units.forEach(u=>{u.g.visible=false;u.ring.visible=false;if(u.crate)u.crate.visible=false;});extract.visible=false;}
   setTimeout(()=>{$('#end').classList.remove('hidden');$('#endT').textContent=tr(win?'Misija uspela':'Misija propala');$('#endStamp').textContent=tr(win?'USPEH':'NEUSPEH');
     $('#endStamp').style.color=$('#endStamp').style.borderColor=win?'#3d7a2a':'';
     const k=enemies.filter(e=>e.dead).length;
-    $('#endP').textContent=(win&&TR?tr('Automobil je vaš. Lisac ga vozi ka Beogradu, a odred se razilazi kroz šumu. Trening završen, spremni ste za Kalemegdan.'):win?tr('Radio-stanica na Kalemegdanu je pala, a Lisac je odvezao odred niz beogradske ulice. Eliminisano stražara: {k}.',{k})+' '+tr(alarmT>0?'Neprijatelj vas je ipak primetio.':'Tiho i čisto, za primer.'):tr(msg))+tr(' Iskorišćeni saveti: {n}/3.',{n:tipsUsed});},win&&!TR?2800:1400);}
+    $('#endP').textContent=(win&&TR?tr('Automobil je vaš. Lisac ga vozi ka Beogradu, a odred se razilazi kroz šumu. Trening završen, spremni ste za Kalemegdan.'):win?tr(WINT[MIS],{k})+' '+tr(alarmT>0?'Neprijatelj vas je ipak primetio.':'Tiho i čisto, za primer.'):tr(msg))+tr(' Iskorišćeni saveti: {n}/3.',{n:tipsUsed});},win&&!TR?2800:1400);}
 
 /* ================= SINHRONIZOVANE KOMANDE ================= */
 let planMode=false,syncOn=false,syncT=0,slow=0;
@@ -1479,7 +1762,7 @@ function issue(u,c){
   u.sync=null;u.plan=null;u.action=null;return execNow(u,c);
 }
 function execNow(u,c){
-  if(c.type==='move'){if(!u.goTo(c.x,c.z)){toast('Tamo se ne može stići.');return false;}u.run=!u.carry&&c.run;if(u.run)u.crouchT=0;ring(c.x,c.z,0.5,u.run?'#ffd34d':'#ffffff',0.45);return true;}
+  if(c.type==='move'){if(!u.goTo(c.x,c.z)){toast('Tamo se ne može stići.');return false;}u.run=!u.carry&&!u.crate&&c.run;if(u.run)u.crouchT=0;ring(c.x,c.z,0.5,u.run?'#ffd34d':'#ffffff',0.45);return true;}
   if(c.type==='knife'){u.action={type:'knife',target:c.target};u.run=false;return true;}
   if(c.type==='pickup'){u.action={type:'pickup',target:c.target};return true;}
   if(c.type==='stone'){if(Math.hypot(c.x-u.pos.x,c.z-u.pos.y)>9){toast('Predaleko za bacanje.');return false;}throwStone(u,c.x,c.z);return true;}
@@ -1494,7 +1777,6 @@ const SNIPE=14;
 function fireSnipe(u,e){if(e.dead||u.ammo<=0)return;u.ammo--;sfx.shot();
   tracer(new THREE.Vector3(u.pos.x+Math.sin(u.face)*0.4,0.95,u.pos.y+Math.cos(u.face)*0.4),new THREE.Vector3(e.pos.x,0.8,e.pos.y));
   e.kill(Math.random()<.5?1:-1);makeNoise(u.pos.x,u.pos.y,7);toast('Pogodak. Pucanj se čuo nadaleko.');hud();}
-const RALLY=[[32.5,16.5],[21.5,23.5],[15.5,6.5],[36.5,9.5]];
 function doRadio(u,e){if(u.radios<=0||e.dead)return;u.radios--;u.radioT=1.2;
   let best=RALLY[0],bd=-1;for(const r of RALLY){const d=Math.hypot(r[0]-e.pos.x,r[1]-e.pos.y);if(d>bd&&findPath(e.pos.x,e.pos.y,r[0],r[1])){bd=d;best=r;}}
   e.investigate(best[0],best[1]);e.lookMax=10;e.meter=0;tone(1200,0.05,'square',0.05);setTimeout(()=>tone(900,0.08,'square',0.05),70);
@@ -1543,13 +1825,31 @@ const TIPS=TR?[
  {e:'The car comes from the east. Detonate (Z) when it passes the marker on the road, about 6–7 tiles before the beech. Too early and the driver turns back. Too late and the tree falls on the car or behind it.',t:'Auto dolazi sa istoka. Detoniraj (Z) kad prođe oznaku na putu, oko 6–7 polja pre bukve. Ako pukne prerano, vozač okreće nazad. Ako pukne prekasno, drvo padne na auto ili iza njega.',
   pts:[[25.2,16.5,'DETONIRAJ'],[20,15.5,'AUTO STAJE']],cam:[22,15]},
  {e:'When the car stops, Soko takes out the driver (R). Vuk goes to the car, pulls out the body (B) and hides it in the bushes. Lisac then gets in (U) and drives east, toward Belgrade. Soko and Vuk can also act together through a plan (T).',t:'Kad auto stane, Soko skida vozača (R). Vuk prilazi autu, izvlači telo (B) i sakriva ga u žbunje. Lisac zatim ulazi u auto (U) i odvozi ga ka Beogradu, na istok. Soko i Vuk mogu i planom (T) da krenu istovremeno.',
-  pts:[[20,15.5,'AUTO'],[42.5,19.5,'BEOGRAD']],cam:[25,16]}]:[
+  pts:[[20,15.5,'AUTO'],[42.5,19.5,'BEOGRAD']],cam:[25,16]}]:KM?[
  {e:'Avoid Knez Mihailova: there is a checkpoint where it crosses King Peter Street, and a searchlight on the ramparts sweeps the park. First let Lisac mark the patrol routes with his binoculars (O). Then slip north through the Dorćol streets to the Danube quay, and west to the breach in the eastern wall of Kalemegdan.',t:'Ne idi Knez Mihailovom: na raskrsnici sa Kralja Petra je kontrolni punkt, a reflektor sa bedema pretražuje park. Lisac dvogledom (O) prvo ucrta putanje patrola. Zatim se dorćolskim ulicama provucite na sever do Dunavskog keja, pa zapadno do proboja u istočnom bedemu Kalemegdana.',
   pts:[[19.5,7,'PROBOJ'],[22.5,17.5,'PUNKT']],cam:[24,9]},
  {e:'Beyond the breach a guard walks back and forth along the wall. Wait crouched in the bushes outside until he turns his back, then Vuk takes him out with the knife (F) and carries the body (B) into the bushes. When the searchlight beam comes near, crouch in the bushes and stay still.',t:'Iza proboja jedan stražar hoda gore-dole uz bedem. Sačekajte čučeći u žbunju ispred proboja dok ne okrene leđa, pa ga Vuk skine nožem (F) i odnese telo (B) u žbunje. Kad se snop reflektora približi, čučni u žbunju i ne mrdaj.',
   pts:[[18.5,7,'STRAŽAR'],[20.5,7,'ŽBUNJE']],cam:[18,8]},
  {e:'Remove the guard at the antenna without a shot: Soko sends him a fake radio order (Y) and he leaves for headquarters. Mina then places a charge (X) by the antenna. Pull back through the breach, detonate (Z), and everyone to the car at Terazije. Lisac has to be there: he drives.',t:'Stražara kod antene skloni bez pucnja: Soko mu radiom (Y) pošalje lažni nalog i on ode u komandu. Mina tada postavi punjenje (X) uz antenu. Povucite se kroz proboj, detonirajte (Z) i svi do automobila na Terazijama. Lisac mora biti tu, on vozi.',
-  pts:[[11.5,7.5,'STRAŽAR'],[10.5,6.5,'PUNJENJE'],[20.5,30,'AUTOMOBIL']],cam:[13,10]}];
+  pts:[[11.5,7.5,'STRAŽAR'],[10.5,6.5,'PUNJENJE'],[20.5,30,'AUTOMOBIL']],cam:[13,10]}]:SK?[
+ {e:'Stay away from the main gate: two guards hold it. Lisac marks the patrols with his binoculars (O); then slip along Jevrejska Street into the alley behind the depot, where the truck waits. Watch the patrol on Cara Dušana Street.',t:'Ne prilazi glavnoj kapiji: čuvaju je dvojica stražara. Lisac dvogledom (O) ucrta patrole, a zatim se Jevrejskom ulicom provucite do uličice iza skladišta, gde čeka kamion. Pazi na patrolu u Ulici cara Dušana.',
+  pts:[[27.5,9.5,'KAMION'],[14.5,16.5,'KAPIJA']],cam:[26,13]},
+ {e:'Beyond the side door in the eastern wall, a guard walks up and down along the wall. Soko can cut his watch short with a fake order (Y), or Vuk waits by the door and takes him down with the knife (F) when he turns his back. Hide the body behind the hall or in the bushes by the truck: the patrol on Cara Dušana Street sees into the alley.',t:'Iza sporednih vrata u istočnom zidu stražar hoda gore-dole uz zid. Soko mu lažnim nalogom (Y) skrati stražu, ili ga Vuk sačeka kod vrata i skine nožem (F) kad okrene leđa. Telo sakrijte iza hale ili u žbunje kod kamiona: patrola iz Ulice cara Dušana vidi u uličicu.',
+  pts:[[25.5,9.5,'VRATA'],[24.5,10,'STRAŽAR']],cam:[24,10]},
+ {e:'The crates are in three piles in the yard. Press P by a pile to pick up a crate, and P again to carry it to the truck. The searchlight on the tower sweeps the yard: wait for the beam to pass. With three crates on the truck, everyone to the truck.',t:'Sanduci su na tri gomile u dvorištu. Pritisni P kod gomile da lik uzme sanduk, pa ponovo P da ga odnese do kamiona. Reflektor sa kule pretražuje dvorište: čekaj da snop prođe. Kad su tri sanduka u kamionu, svi do kamiona.',
+  pts:[[22.5,13.5,'SANDUCI'],[19.5,11.5,'SANDUCI'],[11.5,11.5,'SANDUCI']],cam:[18,11]}]:ST?[
+ {e:'Do not take the platform: guards patrol there and the searchlight shines. Go round the station along the far eastern edge and slip north of the tracks, into the greenery by the sheds. An officer walks that strip: wait in the bushes, or let Vuk take him from behind.',t:'Ne idi peronom: tamo patroliraju stražari i svetli reflektor. Obiđite stanicu krajnjim istočnim rubom i provucite se severno od koloseka, u rastinje uz magacine. Tim pojasom hoda oficir: čekajte u žbunju ili neka ga Vuk skine s leđa.',
+  pts:[[38.5,5.5,'SEVER'],[20,16.5,'PERON']],cam:[32,9]},
+ {e:'The ammunition wagons are on the third track. Wait until the guard walking north of the train turns his back, then Mina places a charge (X) right by the ammunition wagons. The wagons on the first track make good cover while you wait.',t:'Vagoni sa municijom su na trećem koloseku. Sačekaj da stražar koji hoda severno od voza okrene leđa, pa Mina postavi punjenje (X) tik uz vagone sa municijom. Vagoni na prvom koloseku su dobar zaklon dok čekate.',
+  pts:[[21.5,12.5,'MUNICIJA'],[15.5,8.5,'ZAKLON']],cam:[21,11]},
+ {e:'The second charge goes by the switch at the western end. The guard at the switch looks east: Vuk comes up behind him and takes him down with the knife (F), while Soko sends the patrol away with a fake order (Y). With both charges placed, pull back toward the Sava, detonate (Z), and everyone to the boat.',t:'Drugo punjenje ide uz skretnicu na zapadnom kraju. Stražar kod skretnice gleda na istok: Vuk mu priđe s leđa i skine ga nožem (F), dok Soko lažnim nalogom (Y) skloni patrolu. Kad su oba punjenja postavljena, povucite se ka Savi, detonirajte (Z) i svi do čamca.',
+  pts:[[6.5,10.5,'SKRETNICA'],[3.5,27.5,'ČAMAC']],cam:[8,16]}]:[
+ {e:'Kranz arrives by car from the east, parks in front of the casino and stands by the door. The best spot for Soko is the park across from the casino: crouch in the bushes (C) and wait. Watch out for the guard walking along the far side of the street.',t:'Kranc stiže automobilom sa istoka, parkira ispred kasina i stane kod vrata. Najbolje mesto za Soka je park preko puta kasina: čučni u žbunju (C) i sačekaj. Pazi na stražara koji hoda donjom stranom ulice.',
+  pts:[[26.5,21.5,'PARK'],[21.5,14.5,'KRANC']],cam:[24,18]},
+ {e:'However Kranz goes down, his bodyguards see it and raise the alarm. So before the strike, get the others to the manhole in the southwest and clear the way there: the patrols in the lower street and by the manhole are easier to remove before the alarm.',t:'Kako god Kranc padne, telohranitelji to vide i dižu uzbunu. Zato pre napada ostale dovedite do šahta na jugozapadu i raščistite put do njega: patrole u donjoj ulici i kod šahta lakše je ukloniti pre uzbune.',
+  pts:[[6.5,29.5,'ŠAHT']],cam:[12,24]},
+ {e:'Another way: before the car arrives, Mina places a charge (X) where the car stops, in front of the casino, and detonates (Z) when Kranz gets back in. Or Vuk comes down the alley behind the casino to the hedge and takes Kranz down with the knife (F) while he looks the other way.',t:'Drugi put: pre dolaska auta Mina postavi punjenje (X) na mesto gde auto staje, ispred kasina, i detonira (Z) kad se Kranc vrati u auto. Ili Vuk kroz uličicu iza kasina priđe živici i nožem (F) skine Kranca dok gleda na drugu stranu.',
+  pts:[[21.5,17.5,'AUTO'],[27.5,13.5,'ULIČICA']],cam:[22,15]}];
 let tipsUsed=0,tipCur=-1;
 const tipMarks=[];
 function clearTipMarks(){tipMarks.splice(0).forEach(m=>scene.remove(m.g));}
@@ -1606,6 +1906,56 @@ function updCar(dt){
 function updTree(dt){if(treeFall<0||treeFall>=1)return;treeFall=Math.min(1,treeFall+dt*0.85);bigTree.rotation.x=(Math.PI/2-0.06)*treeFall*treeFall;
   if(treeFall>=1){sfx.thud();shake=0.5;for(let i=0;i<10;i++)puff(TREE.x+.5+(Math.random()-.5)*1.2,0.2,TREE.z+1+i*0.38,'#8a7a5c',0.22,0.4,1.2);}}
 
+/* ================= NOVE MISIJE: LOGIKA ================= */
+const OBJ={skladiste:['Utovari sanduke u kamion','Svi do kamiona u uličici'],stanica:['Miniraj municijski voz','Miniraj skretnicu','Svi do čamca na Savi'],atentat:['Eliminiši oficira Gestapoa','Svi do šahta kanalizacije']};
+if(OBJ[MIS]){$('#mission h1').textContent=mname(MIS);$('#mission ul').innerHTML=OBJ[MIS].map((t,i)=>`<li id="o${i+1}"><i></i>${tr(t)}${SK&&i===0?': <span id="lootN">0</span>/3':''}</li>`).join('');
+  if(AT)$('#mission').insertAdjacentHTML('beforeend','<div id="carInfo"></div>');}
+// skladište
+function startLoot(u){if(!SK)return;u.sync=null;u.plan=null;
+  if(u.crate){u.action={type:'load'};u.run=false;return;}
+  if(u.carry){toast('Ruke su zauzete telom.');return;}
+  let best=null,bd=1e9;for(const p of LOOT){if(p.left<=0)continue;const d=Math.hypot(p.x+.5-u.pos.x,p.z+.5-u.pos.y);if(d<bd){bd=d;best=p;}}
+  if(!best){toast('Nema više sanduka.');return;}u.action={type:'take',pile:best};u.run=false;}
+function takeCrate(u,p){p.left--;const m=p.m.pop();if(m)p.g.remove(m);const c=crateMesh();scene.add(c);u.crate=c;u.crouchT=0;u.run=false;sfx.click();toast('Sanduk je u rukama. Nosi ga do kamiona (P).');hud();}
+function loadCrate(u){scene.remove(u.crate);u.crate=null;const c=crateMesh();c.position.set(-1.0+(loaded%3)*0.5,0.95+Math.floor(loaded/3)*0.36,loaded%2?0.12:-0.12);c.rotation.y=(loaded%2-0.5)*0.3;truckG.add(c);loaded++;sfx.click();
+  const n=$('#lootN');if(n)n.textContent=Math.min(3,loaded);
+  if(loaded===3){done('o1');extract.visible=true;toast('Tri sanduka su u kamionu! Svi do kamiona!','good');}else toast(tr('Sanduk je utovaren ({n}/3).',{n:Math.min(3,loaded)}),'good');hud();}
+// stanica
+let ammoDone=false,switchDone=false;
+function blowAmmo(){ammoDone=true;done('o1');toast('Municijski voz je odleteo u vazduh!','good');
+  for(let i=0;i<7;i++)after(0.25+i*0.3,()=>blast(AMMO.x-3+Math.random()*6,AMMO.z+(Math.random()-.5)*0.8,i%3===0));
+  after(0.3,()=>{ammoG.forEach(g=>{g.visible=false;const w=mesh(scene,rbox(2.6,0.45,0.85,0.06),'#1e1a16',g.position.x,0.45,g.position.z);w.rotation.z=(Math.random()-.5)*0.25;w.rotation.y=(Math.random()-.5)*0.2;});});
+  fireL=FIRE;FIRE.intensity=14;FIRE.position.set(AMMO.x,1,AMMO.z);fireP=AMMO;stDone();}
+function blowSwitch(){switchDone=true;done('o2');toast('Skretnica je razneta!','good');if(switchG){switchG.rotation.z=1.1;switchG.position.y=-0.15;}stDone();}
+function stDone(){if(ammoDone&&switchDone){extract.visible=true;after(1.2,()=>toast('Oba cilja su uništena! Svi do čamca na Savi!','good'));}}
+// atentat
+const OC={state:'wait',t:45,x:47,speed:0,stay:0};let targetDead=false;
+const officer=()=>enemies.find(e=>e.target);
+function targetDown(){if(targetDead)return;targetDead=true;done('o1');extract.visible=true;toast('Oficir Gestapoa je mrtav! Svi do šahta!','good');
+  const o=officer();after(1.2,()=>{if(alarmT>0)return;const w=enemies.find(e=>!e.dead&&!e.hidden&&e!==o&&Math.hypot(e.pos.x-o.pos.x,e.pos.y-o.pos.y)<6&&los(e.pos.x,e.pos.y,o.pos.x,o.pos.y));if(w){toast('Telohranitelji su videli Kranca kako pada!','bad');raiseAlarm(o.pos.x,o.pos.y,24);}});}
+function wreckOCar(){if(OC.state==='wreck'||OC.state==='gone'||OC.state==='wait')return;const o=officer();OC.state='wreck';blast(car.position.x,car.position.z,true);car.visible=false;sfx.engine(false);
+  const w=mesh(scene,rbox(1.1,0.5,2.6,0.12),'#1c1a18',car.position.x,0.26,car.position.z);w.rotation.y=Math.PI/2+0.15;
+  fireL=FIRE;FIRE.intensity=14;FIRE.position.set(car.position.x,1,car.position.z);fireP={x:car.position.x,z:car.position.z};
+  if(o.hidden&&!o.dead)o.kill(1);toast('Automobil je odleteo u vazduh!','good');}
+function updOCar(dt){
+  if(!AT)return;const info=$('#carInfo'),o=officer();
+  if(OC.state==='wait'){OC.t-=dt;info.textContent=tr('Kranc stiže za {n} s',{n:Math.max(0,Math.ceil(OC.t))});if(OC.t<=0){OC.state='in';car.visible=true;sfx.engine(true);toast('Automobil Gestapoa ulazi u ulicu!');}}
+  else if(OC.state==='in'){OC.speed=clamp((OC.x-OPARK.x)*0.9,0.5,3.4);OC.x-=OC.speed*dt;info.textContent=tr('Kranc stiže');
+    if(OC.x<=OPARK.x){OC.x=OPARK.x;OC.state='park';OC.stay=80;OC.speed=0;sfx.engine(false);
+      if(!o.dead){o.hidden=false;o.g.visible=true;o.pos.set(OPARK.x,OPARK.z-0.75);o.face=Math.PI;o.home.set(OSTAND.x,OSTAND.z);o.homeFace=0;o.scan=[0,0.8,-0.8];o.meter=0;o.state='return';o.goTo(OSTAND.x,OSTAND.z);toast('Kranc izlazi iz auta.');}}}
+  else if(OC.state==='park'){
+    if(o.dead)info.textContent=tr('Kranc je mrtav');
+    else{if(!o.hidden&&!o.leaveTo){OC.stay-=dt;if(OC.stay<=0||alarmT>0){const run=alarmT>0;o.leaveTo=new V2(OPARK.x,OPARK.z-0.7);o.path=[];
+        o.onLeave=()=>{if(OC.state!=='park')return;o.hidden=true;o.g.visible=false;OC.state='out';sfx.engine(true);};toast(run?'Kranc beži ka autu!':'Kranc se vraća u auto.',run?'bad':'');}}
+      info.textContent=o.leaveTo||o.hidden?tr('Kranc odlazi!'):tr('Kranc odlazi za {n} s',{n:Math.max(0,Math.ceil(OC.stay))});}}
+  else if(OC.state==='out'){OC.speed=Math.min(5.5,OC.speed+dt*2.5);OC.x-=OC.speed*dt;info.textContent=tr(o.dead?'Kranc je mrtav':'Kranc odlazi!');
+    if(OC.x<-3){OC.state='gone';car.visible=false;sfx.engine(false);if(!o.dead)endGame(false,'Kranc je otišao živ. Prilika je propuštena.');}}
+  else if(OC.state==='wreck'){if(!o.dead&&!o.hidden&&!o.leaveTo){o.leaveTo=new V2(OSTAND.x,OSTAND.z-0.45);o.path=[];o.onLeave=()=>{o.hidden=true;o.g.visible=false;if(!o.dead)endGame(false,'Kranc se sklonio u kasino. Prilika je propuštena.');};toast('Kranc beži u kasino!','bad');}
+    info.textContent=tr(o.dead?'Kranc je mrtav':'Automobil je uništen');}
+  if(o.hidden&&!o.dead&&OC.state!=='wreck')o.pos.set(OC.x,OPARK.z);
+  if(OC.state!=='wreck'){car.position.set(OC.x,0,OPARK.z);car.rotation.y=Math.PI/2;}}
+const missionReady=()=>KM?!towerAlive:SK?loaded>=3:ST?ammoDone&&switchDone:AT?targetDead:false;
+
 /* ================= KAMERA ================= */
 let qLevel=0;
 let yaw=Math.PI/4,yawT=yaw,view=6.5,camT=new THREE.Vector3(8,0,26);
@@ -1643,12 +1993,14 @@ const ICON={
   radio:'<rect x="6" y="12" width="20" height="15" rx="2" fill="#5d6646"/><rect x="9" y="15" width="8" height="4" fill="#d6c69c"/><circle cx="21" cy="21" r="3" fill="#222"/><path d="M22 12 L26 3" stroke="#d6c69c" stroke-width="1.5"/>',
   drive:'<circle cx="16" cy="16" r="11" fill="none" stroke="#d6c69c" stroke-width="3"/><circle cx="16" cy="16" r="3" fill="#d6c69c"/><path d="M5 16h8M19 16h8M16 19v8" stroke="#d6c69c" stroke-width="3"/>',
   scout:'<rect x="5" y="11" width="9" height="14" rx="3" fill="#6b5a3a"/><rect x="18" y="11" width="9" height="14" rx="3" fill="#6b5a3a"/><rect x="13" y="14" width="6" height="5" fill="#4a3e28"/><circle cx="9.5" cy="25" r="3" fill="#a8d0e0"/><circle cx="22.5" cy="25" r="3" fill="#a8d0e0"/>',
+  loot:'<rect x="6" y="11" width="20" height="15" rx="1" fill="#8a6a3e"/><rect x="6" y="11" width="20" height="4" fill="#5e4528"/><path d="M8 16 L24 25 M24 16 L8 25" stroke="#5e4528" stroke-width="2"/><rect x="13" y="17" width="6" height="3" fill="#e8e0c8"/>',
   detonate:'<rect x="8" y="17" width="16" height="11" rx="1" fill="#6b4423"/><rect x="15" y="7" width="2" height="10" fill="#9c9888"/><rect x="10" y="5" width="12" height="3" rx="1" fill="#c4372f"/>'};
 const ACTS={vuk:[['F','knife','Nož'],['B','carry','Nosi telo'],['G','stone','Kamen'],['C','crouch','Čučni']],
             mina:[['X','charge','Eksploziv'],['Z','detonate','Detoniraj'],['G','stone','Kamen'],['C','crouch','Čučni']],
             soko:[['R','snipe','Snajper'],['Y','radio','Lažni nalog'],['G','stone','Kamen'],['C','crouch','Čučni']],
             lisac:[['O','scout','Dvogled'],['G','stone','Kamen'],['C','crouch','Čučni']]};
 if(TR)ACTS.lisac.unshift(['U','drive','Uđi u auto']);
+if(SK)for(const k in ACTS)ACTS[k].splice(ACTS[k].length-1,0,['P','loot','Sanduk']);
 function buildSquad(){
   const sq=$('#squad');
   units.forEach((u,i)=>{const d=document.createElement('div');d.className='unit';d.innerHTML=`<canvas></canvas><div><b>${u.name}</b><small>${tr(u.role)}</small><div class="hp"><i></i><i></i><i></i></div><em></em></div><kbd>${i+1}</kbd>`;
@@ -1657,7 +2009,7 @@ function buildSquad(){
 function hud(){
   units.forEach((u,i)=>{u.card.classList.toggle('sel',i===sel);u.card.classList.toggle('dead',u.dead);u.card.querySelectorAll('.hp i').forEach((p,k)=>p.classList.toggle('on',k<u.hp));u.card.querySelector('em').textContent=tr(u.status());});
   const u=units[sel];
-  const html=ACTS[u.kind].map(([k,id,n])=>{
+  const html=ACTS[u.kind].map(([k,id,n])=>{if(id==='loot'&&u.crate)n='Odnesi sanduk';
     const on=mode===id||(id==='crouch'&&u.crouching)||(id==='carry'&&u.carry);
     const off=(id==='snipe'&&u.ammo<=0)||(id==='radio'&&u.radios<=0)||(id==='scout'&&u.scoutCD>0)||(id==='charge'&&u.charges<=0)||(id==='detonate'&&!charges.length)||(id==='stone'&&u.stoneCD>0)||(id==='crouch'&&u.carry);
     const cnt=id==='charge'?`<span class="cnt">${u.charges}</span>`:id==='snipe'?`<span class="cnt">${u.ammo}</span>`:id==='radio'?`<span class="cnt">${u.radios}</span>`:'';
@@ -1676,7 +2028,8 @@ function select(i){if(units[i].dead)return;sel=i;setMode(null);sfx.sel();hud();}
 function act(id){
   const u=units[sel];if(u.dead||over)return;
   if(ACTS[u.kind].every(a=>a[1]!==id))return;
-  if(id==='crouch'){if(u.carry){toast('Ne može da čučne dok nosi telo.');return;}u.crouchT=u.crouching?0:1;u.run=false;hud();return;}
+  if(id==='loot'){startLoot(u);hud();return;}
+  if(id==='crouch'){if(u.carry){toast('Ne može da čučne dok nosi telo.');return;}if(u.crate){toast('Ne može da čučne dok nosi sanduk.');return;}u.crouchT=u.crouching?0:1;u.run=false;hud();return;}
   if(id==='carry'&&u.carry){u.drop();return;}
   if(id==='detonate'){if(!charges.length&&!(planMode)){toast('Nema postavljenih punjenja.');return;}if(planMode&&!charges.length){toast('Prvo postavi punjenje.');return;}issue(u,{type:'detonate'});hud();return;}
   if(id==='charge'&&u.charges<=0){toast('Nema više eksploziva.');return;}
@@ -1692,7 +2045,7 @@ function act(id){
 const ray=new THREE.Raycaster(),ndc=new V2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 let mouse=null,lastRight=0,drag=null;
 function pick(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
-  const hit=ray.intersectObjects(hitboxes,false)[0];const p=new THREE.Vector3();ray.ray.intersectPlane(plane,p);
+  const hit=ray.intersectObjects(hitboxes,false).find(h=>!h.object.userData.char.hidden);const p=new THREE.Vector3();ray.ray.intersectPlane(plane,p);
   return{char:hit?hit.object.userData.char:null,pt:p};}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointermove',e=>{mouse=e;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
@@ -1735,7 +2088,7 @@ addEventListener('keydown',e=>{
   else if(k.length===1&&'1234'.includes(k))select(+k-1);
   else if(k==='q')yawT+=Math.PI/2;else if(k==='e')yawT-=Math.PI/2;
   else if(k==='v')toggleCones();
-  else{const m={f:'knife',b:'carry',g:'stone',c:'crouch',x:'charge',z:'detonate',r:'snipe',y:'radio',o:'scout',u:'drive'}[k];if(m)act(m);}
+  else{const m={f:'knife',b:'carry',g:'stone',c:'crouch',x:'charge',z:'detonate',r:'snipe',y:'radio',o:'scout',u:'drive',p:'loot'}[k];if(m)act(m);}
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 function clampCam(){camT.x=clamp(camT.x,0,W);camT.z=clamp(camT.z,0,H);}
@@ -1748,12 +2101,12 @@ await stage(86,'people');
 units.push(new Unit('vuk','Vuk','Komandos',0x6fd36b,...START[0]),new Unit('mina','Mina','Diverzantkinja',0xff6a5a,...START[1]),new Unit('soko','Soko','Snajper, radista',0x6ab8ff,...START[2]),new Unit('lisac','Lisac','Izviđač, vozač',0xffc94a,...START[3]));
 ENEMIES.forEach(o=>enemies.push(new Enemy(o)));
 buildSquad();hud();
-$('#bT').classList.toggle('hidden',!TR);$('#bK').classList.toggle('hidden',TR);
+[['bT','trening'],['bK','kalemegdan'],['bS','skladiste'],['bR','stanica'],['bA','atentat']].forEach(([id,m])=>$('#'+id).classList.toggle('hidden',m!==MIS));
 const goMission=(m,skip)=>{try{if(skip)sessionStorage.setItem('odred-skip','1');}catch(e){}location.hash=m+(LANG==='en'?'-en':'-sr');location.reload();};
-document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',(b.dataset.m==='trening')===TR);b.onclick=()=>{if((b.dataset.m==='trening')===TR)return;goMission(b.dataset.m,true);};});
-$('#nextM').onclick=()=>goMission('kalemegdan',true);
-document.querySelectorAll('.langs button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.onclick=()=>{if(b.dataset.l===LANG)return;try{localStorage.setItem('odred-lang',b.dataset.l);}catch(e){}location.hash=(TR?'trening':'kalemegdan')+'-'+b.dataset.l;location.reload();};});
-document.querySelectorAll('.mbtn').forEach(b=>b.onclick=()=>{if((b.dataset.m==='trening')===TR){$('#paper').classList.add('hidden');$('#brief').classList.remove('hidden');}else goMission(b.dataset.m,true);});
+document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.m===MIS);b.onclick=()=>{if(b.dataset.m===MIS)return;goMission(b.dataset.m,true);};});
+$('#nextM').onclick=()=>goMission(NEXT[MIS]||'kalemegdan',true);
+document.querySelectorAll('.langs button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.onclick=()=>{if(b.dataset.l===LANG)return;try{localStorage.setItem('odred-lang',b.dataset.l);}catch(e){}location.hash=MIS+'-'+b.dataset.l;location.reload();};});
+document.querySelectorAll('.mbtn').forEach(b=>b.onclick=()=>{if(b.dataset.m===MIS){$('#paper').classList.add('hidden');$('#brief').classList.remove('hidden');}else goMission(b.dataset.m,true);});
 $('#toPaper').onclick=()=>{$('#brief').classList.add('hidden');$('#paper').classList.remove('hidden');};
 $('#start').onclick=()=>{initAudio();$('#brief').classList.add('hidden');started=true;toast('Brojevi 1–4 biraju lika, desni klik ga pomera. T je plan, J savet, H kontrole.');};
 
@@ -1770,12 +2123,12 @@ function frame(now){
   const rdt=Math.min(0.05,(now-last)/1000);last=now;time+=rdt;
   const dt=(paused||!started||over)?0:rdt*(slow>0?0.3:1);if(slow>0)slow-=rdt;TIME.value=time;
   if(dt>0){
-    units.forEach(u=>u.update(dt));updSyncGlobal(dt);enemies.forEach(e=>e.update(dt));updFx(dt);updSearch(dt);updCar(dt);updTree(dt);if(scoutT>0){scoutT-=dt;if(scoutT<=0)clearScout();}
+    units.forEach(u=>u.update(dt));updSyncGlobal(dt);enemies.forEach(e=>e.update(dt));updFx(dt);updSearch(dt);updCar(dt);updOCar(dt);updTree(dt);if(scoutT>0){scoutT-=dt;if(scoutT<=0)clearScout();}
     for(const c of chimneys)if(Math.random()<dt*1.6)puff(c.x+(Math.random()-.5)*0.1,c.y,c.z,'#8e8c96',0.12+Math.random()*0.06,0.45,3.2);
     if(alarmT>0){alarmT-=dt;$('#alarmT').textContent=Math.ceil(alarmT);if(alarmT<=0){sfx.siren(false);toast('Uzbuna je prestala.');for(const e of enemies)if(e.state==='search')e.returnHome();}}
     if(towerFall>=0&&towerFall<1){towerFall=Math.min(1,towerFall+dt*0.6);tower.rotation.x=-1.42*towerFall*towerFall;if(towerFall>=1){blast(TW.x,TW.z-7.5,false);}}
-    if(fireL){fireL.intensity=10+Math.sin(time*23)*3+Math.random()*3;if(Math.random()<dt*14)puff(TW.x-0.7+Math.random()*1.4,0.4,TW.z-0.7+Math.random()*1.4,Math.random()<.5?'#ff8a30':'#ffcf5a',0.18,1.6,0.7,4);}
-    if(!TR&&!towerAlive&&!over&&units.every(u=>!u.dead&&Math.hypot(u.pos.x-CARP.x,u.pos.y-CARP.z)<2.8))endGame(true);
+    if(fireL){fireL.intensity=10+Math.sin(time*23)*3+Math.random()*3;if(Math.random()<dt*14)puff(fireP.x-0.7+Math.random()*1.4,0.4,fireP.z-0.7+Math.random()*1.4,Math.random()<.5?'#ff8a30':'#ffcf5a',0.18,1.6,0.7,4);}
+    if(!TR&&!over&&missionReady()&&units.every(u=>!u.dead&&Math.hypot(u.pos.x-EXTP.x,u.pos.y-EXTP.z)<2.8))endGame(true);
     hudT-=dt;if(hudT<=0){hudT=0.2;hud();}
   }
   $('#alarm').classList.toggle('hidden',!(alarmT>0));
@@ -1790,7 +2143,7 @@ function frame(now){
   lamps.forEach((l,i)=>{l.intensity=9+Math.sin(time*7+i*3)*0.6;});
   extract.material.opacity=0.45+Math.sin(time*4)*0.3;extract.scale.setScalar(1+Math.sin(time*4)*0.05);
   boat.position.y=0.06+Math.sin(time*1.6)*0.04;boat.rotation.x=Math.sin(time*1.2)*0.03;
-  if(carGo>=0){carGo+=rdt;car.position.z=CARP.z-carGo*carGo*2.6;}
+  if(carGo>=0){carGo+=rdt;const k2=carGo*carGo;if(KM)car.position.z=CARP.z-k2*2.6;else if(SK&&truckG)truckG.position.z=TRUCKP.z+k2*1.0;else if(ST)boat.position.z=BOATP.z+k2*0.9;}
   const wp=wGeo.attributes.position.array;for(let i=0;i<wp.length;i+=3){const x=wp[i],z=wp[i+2];wp[i+1]=(x>3.01&&z>2.01)?0.1:0.12+Math.sin(x*1.3+time*1.6)*0.035+Math.cos(z*1.1+time*1.2)*0.035;}wGeo.attributes.position.needsUpdate=true;wGeo.computeVertexNormals();
   // kamera
   const pan=10*rdt*view/9;const fwd=[-Math.sin(yaw),-Math.cos(yaw)],rt=[Math.cos(yaw),-Math.sin(yaw)];
@@ -1799,7 +2152,7 @@ function frame(now){
   clampCam();updCam(rdt);
   // providnost zgrada ispred likova
   if((fadeTick++&1)===0){cam.getWorldDirection(camDir).negate();const hitR=new Set();
-  for(const c of[...units,...enemies.filter(e=>!e.dead)]){fray.set(new THREE.Vector3(c.pos.x,0.6,c.pos.y),camDir);for(const h of fray.intersectObjects(fadeables,true))hitR.add(h.object.userData.fadeRoot);}
+  for(const c of[...units,...enemies.filter(e=>!e.dead&&!e.hidden)]){fray.set(new THREE.Vector3(c.pos.x,0.6,c.pos.y),camDir);for(const h of fray.intersectObjects(fadeables,true))hitR.add(h.object.userData.fadeRoot);}
   for(const f of fadeables)setFaded(f,hitR.has(f));}
   autoQuality(rdt);
   // kursor
@@ -1810,8 +2163,8 @@ function frame(now){
 function fadeMat(m){if(!m.userData.faded){const f=m.clone();f.transparent=true;f.opacity=0.25;f.depthWrite=false;m.userData.faded=f;}return m.userData.faded;}
 function setFaded(root,on){if(!!root.userData.isFaded===on)return;root.userData.isFaded=on;
   root.traverse(o=>{if(!o.isMesh&&!o.isLineSegments)return;if(on){o.userData.orig=o.material;o.material=Array.isArray(o.material)?o.material.map(fadeMat):fadeMat(o.material);o.castShadow=true;}else if(o.userData.orig)o.material=o.userData.orig;});}
-camT.set(TR?17:39,0,TR?11:27);updCam(0);
-window.__g={CARV,fellTree,get treeDown(){return treeDown;},openTip,nextTip,execPlan,setPlan,issue,setView:v=>{view=v;},cam:(x,z)=>camT.set(x,0,z),units,enemies,walk,findPath,at,T,W,H,start:()=>$('#start').click(),get alarm(){return alarmT;},explode,detonate,get tower(){return towerAlive;}};
+camT.set(CAM0[0],0,CAM0[1]);updCam(0);
+window.__g={CARV,fellTree,get treeDown(){return treeDown;},openTip,nextTip,execPlan,setPlan,issue,setView:v=>{view=v;},cam:(x,z)=>camT.set(x,0,z),units,enemies,walk,findPath,at,T,W,H,start:()=>$('#start').click(),get alarm(){return alarmT;},explode,detonate,get tower(){return towerAlive;},MIS,LOOT,startLoot,get loaded(){return loaded;},OC,officer,get targetDead(){return targetDead;},get ammoDone(){return ammoDone;},get switchDone(){return switchDone;},EXTP,AMMO,SWITCHP,TRUCKP,OPARK,OSTAND,RALLY,ENEMIES,START,charges,get over(){return over;},endGame};
 requestAnimationFrame(frame);
 /* ================= NASLOVNA STRANA ================= */
 const PHOTO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540"><defs>
