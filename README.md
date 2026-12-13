@@ -1,16 +1,16 @@
 # Odred Senka
 
-2.5D taktička stealth igra u stilu klasičnih igara sa odredom specijalaca, napravljena u Three.js. Radnja je smeštena u okupirani Beograd 1941.
+Fiktivna taktička kampanja u Beogradu i okolini od 1941. do 1945. Datumi i događaji služe priči igre.
 
-Cela igra je jedan fajl, `index.html`, bez build koraka. Three.js se učitava sa CDN-a (jsDelivr, verzija 0.160.0).
+Igra, ilustracije i Three.js 0.160.0 ugrađeni su u `index.html`. Internet nije potreban.
 
 ## Uvod i jezici
 
-Igra počinje ekranom učitavanja (fitilj koji gori ka dinamitu), a zatim prikazuje naslovnu stranu u stilu novina iz 1941, sa polutonskom fotografijom i izborom misije. Igra je dostupna na srpskom i engleskom; jezik se bira na naslovnoj strani ili adresom (`#kalemegdan-en`, `#trening-sr`).
+Na uvodnom ekranu izaberi srpski ili engleski jezik i potvrdi izbor. Kada fitilj dogori, izaberi jednu od osam misija.
 
 ## Pokretanje
 
-Zbog ES modula igru je najbolje servirati preko lokalnog servera:
+Preuzmi ZIP repozitorijuma, raspakuj ga i otvori `index.html` u pregledaču sa podrškom za WebGL. Za lokalni server možeš koristiti i sledeću komandu.
 
 ```bash
 python3 -m http.server 8000
@@ -24,26 +24,25 @@ Misija se bira na početnom dosijeu ili preko adrese:
 - `index.html#skladiste`: Pljačka skladišta
 - `index.html#stanica`: Diverzija na stanici
 - `index.html#atentat`: Atentat
+- `index.html#banjica` — Izlaz sa Banjice
+- `index.html#kosmaj` — Kolona na Kosmaju
+- `index.html#vodovod` — Voda za Beograd
 - dodatak `-en` ili `-sr` bira jezik, na primer `index.html#trening-en`
 
 ## Misije
 
-**Trening: Šumski put** (šuma ispod Avale, avgust 1941.)
-Oborite drvo dinamitom kad kurirski automobil priđe, snajperom skinite vozača, izvucite ga iz auta i odvezite auto ka Beogradu.
+| Datum | Misija |
+|---|---|
+|08.05.1941.|Trening · Šumski put|
+|17.09.1941.|Operacija Kalemegdan|
+|12.12.1941.|Pljačka skladišta|
+|23.04.1942.|Diverzija na stanici|
+|11.11.1942.|Atentat|
+|19.06.1943.|Izlaz sa Banjice · oslobodi šestoro logoraša|
+|14.08.1944.|Kolona na Kosmaju · zaustavi pukovnika|
+|09.03.1945.|Voda za Beograd · vrati tri pumpe u rad za četiri minuta|
 
-**Operacija Kalemegdan** (okupirani Beograd, septembar 1941.)
-Uništite okupatorsku radio-stanicu u Gornjem gradu i izvucite se automobilom sa Terazija. Na mapi su Kalemegdan sa bedemima, Sahat kulom i kapijom, Knez Mihailova, Kralja Petra sa tramvajem, Dorćol, Dunavski kej i hotel Moskva.
-
-**Pljačka skladišta** (Dorćol, Dunavski kej, oktobar 1941.)
-Utovarite tri sanduka oružja iz ograđenog skladišta u kamion u uličici, pa se svi izvucite kamionom. Svi likovi mogu da nose sanduke (taster P); sa sandukom se kreće sporije i ne može da se čuči.
-
-**Diverzija na stanici** (Glavna železnička stanica, oktobar 1941.)
-Minirajte vagone sa municijom i skretnicu na zapadnom kraju stanice, aktivirajte oba punjenja i izvucite se čamcem preko Save.
-
-**Atentat** (Ulica kralja Milana, novembar 1941.)
-Oficir Gestapoa Oto Kranc (izmišljen lik) dolazi automobilom pred oficirski kasino i neko vreme stoji ispred njega. Eliminišite ga pre nego što ode, pa se izvucite kroz kanalizacioni šaht. Ako se digne uzbuna dok je napolju, beži u auto.
-
-Posle pobede dugme vodi na sledeću misiju: Trening → Kalemegdan → Skladište → Stanica → Atentat.
+U poslednje tri misije vrati sve članove odreda do južnog izlaza po završetku zadatka.
 
 ## Odred
 
