@@ -6,7 +6,7 @@ Igra, ilustracije i Three.js 0.160.0 ugrađeni su u `index.html`. Internet nije 
 
 ## Uvod i jezici
 
-Na uvodnom ekranu izaberi srpski ili engleski jezik i potvrdi izbor. Kada fitilj dogori, izaberi jednu od osam misija.
+Na uvodnom ekranu izaberi srpski ili engleski jezik i potvrdi izbor. Kada fitilj dogori, izaberi jednu od jedanaest misija.
 
 ## Pokretanje
 
@@ -24,8 +24,11 @@ Misija se bira na početnom dosijeu ili preko adrese:
 - `index.html#skladiste`: Pljačka skladišta
 - `index.html#stanica`: Diverzija na stanici
 - `index.html#atentat`: Atentat
+- `index.html#most` — Most pod konvojem
 - `index.html#banjica` — Izlaz sa Banjice
+- `index.html#dunav` — Preko Dunava
 - `index.html#kosmaj` — Kolona na Kosmaju
+- `index.html#kasarna` — Lažni nalozi
 - `index.html#vodovod` — Voda za Beograd
 - dodatak `-en` ili `-sr` bira jezik, na primer `index.html#trening-en`
 
@@ -38,11 +41,14 @@ Misija se bira na početnom dosijeu ili preko adrese:
 |12.12.1941.|Pljačka skladišta|
 |23.04.1942.|Diverzija na stanici|
 |11.11.1942.|Atentat|
+|18.12.1942.|Most pod konvojem|
 |19.06.1943.|Izlaz sa Banjice · oslobodi šestoro logoraša|
+|21.10.1943.|Preko Dunava|
 |14.08.1944.|Kolona na Kosmaju · zaustavi pukovnika|
+|02.10.1944.|Lažni nalozi|
 |09.03.1945.|Voda za Beograd · vrati tri pumpe u rad za četiri minuta|
 
-U poslednje tri misije vrati sve članove odreda do južnog izlaza po završetku zadatka.
+U poslednjih šest misije vrati sve članove odreda do južnog izlaza po završetku zadatka.
 
 ## Odred
 
